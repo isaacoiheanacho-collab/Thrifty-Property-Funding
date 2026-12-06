@@ -3,6 +3,7 @@ import path from "node:path";
 import express, { NextFunction, Request, Response } from "express";
 import helmet from "helmet";
 import cors from "cors";
+import rateLimit from "express-rate-limit";
 import { Pool } from "pg";
 import { randomBytes } from "node:crypto";
 
@@ -110,7 +111,15 @@ app.get("/api/slots", async (req: Request, res: Response) => {
   }
 });
 
-app.post("/api/registrations", async (req: Request, res: Response) => {
+const registrationLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "Too many registration attempts. Please try again later." }
+});
+
+app.post("/api/registrations", registrationLimiter, async (req: Request, res: Response) => {
   if (!pool) {
     res.status(503).json({ error: "Registration is not configured yet. No slot has been reserved." });
     return;
