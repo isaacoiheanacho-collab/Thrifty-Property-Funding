@@ -2,6 +2,7 @@ import "dotenv/config";
 import path from "node:path";
 import express, { NextFunction, Request, Response } from "express";
 import helmet from "helmet";
+import cors from "cors";
 import { Pool } from "pg";
 import { randomBytes } from "node:crypto";
 
@@ -30,6 +31,24 @@ const slotMultiplier = (slot: number, spread: number): number =>
 const poundsToPence = (pounds: number): number => Math.round(pounds * 100);
 
 app.disable("x-powered-by");
+const allowedOrigins = (process.env.CORS_ORIGIN ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+if (allowedOrigins.length > 0) {
+  app.use(cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Origin not allowed by CORS"));
+      }
+    },
+    methods: ["GET", "POST", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Accept"],
+    maxAge: 600
+  }));
+}
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
