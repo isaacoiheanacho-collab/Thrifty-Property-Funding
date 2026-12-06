@@ -586,25 +586,22 @@
               </div>
             </div>
 
-            <!-- Slot Slider (1 to 100) -->
+            <!-- Live slot selection (1 to 100) -->
             <div>
-              <div class="flex items-center justify-between mb-2">
-                <label for="slot-slider" class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <div class="flex items-center justify-between mb-2 gap-3">
+                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">
                   2. Choose Your Cohort Slot (#1 – #100)
                 </label>
-                <span id="slot-badge" class="px-3 py-1 rounded-full bg-thrifty-forest text-white text-xs font-bold">
-                  Slot #50 (Month 50)
-                </span>
+                <span id="slot-badge" class="px-3 py-1 rounded-full bg-thrifty-forest text-white text-xs font-bold whitespace-nowrap">Slot #50</span>
               </div>
-              <input id="slot-slider" type="range" min="1" max="100" value="50" class="w-full" />
-              <div class="flex justify-between text-xs text-slate-400 font-medium mt-1.5">
-                <span>Slot #1 (Month 1 Keys)</span>
-                <span>Slot #50 (Parity)</span>
-                <span>Slot #100 (Max TVC Discount)</span>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 mb-3">
+                <span><i class="slot-legend available"></i> Available</span>
+                <span><i class="slot-legend taken"></i> Taken</span>
+                <span><i class="slot-legend checking"></i> Checking</span>
               </div>
-              <p id="slot-persona-note" class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/70">
-                Mid-cohort seat: You pay near exact 100% principal value and receive your property pool at Year 4, Month 2.
-              </p>
+              <div id="slot-grid" role="group" aria-label="Choose one of 100 cohort slots"></div>
+              <p id="slot-availability-status" class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/70" aria-live="polite">Checking live slot availability…</p>
+              <p id="slot-persona-note" class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/70">Select a slot to see your personal deposit and monthly contribution.</p>
             </div>
 
             <!-- TVC Spread Selector -->
@@ -656,20 +653,13 @@
                 </div>
               </div>
 
-              <!-- Detailed Summary Rows -->
+              <!-- Selected slot summary -->
               <div class="mt-6 space-y-3 text-sm border-t border-white/15 pt-5">
-                <div class="flex justify-between">
-                  <span class="text-emerald-100">Total 100-Month Outlay:</span>
-                  <span id="out-total" class="font-bold text-white">£300,000</span>
+                <div class="flex justify-between gap-4">
+                  <span class="text-emerald-100">Selected cohort position:</span>
+                  <span id="out-slot-position" class="font-bold text-white">Slot #50 · Month 50</span>
                 </div>
-                <div class="flex justify-between">
-                  <span class="text-emerald-100">Net TVC Equity Discount / Premium:</span>
-                  <span id="out-tvc-diff" class="font-bold text-amber-300">£0 (Exact Parity)</span>
-                </div>
-                <div class="flex justify-between">
-                  <span class="text-emerald-100">Est. Interest Saved vs. 35-Yr Mortgage (5.5%):</span>
-                  <span id="out-mortgage-saved" class="font-bold text-emerald-300">£376,641</span>
-                </div>
+                <p class="text-xs text-emerald-100/80">Your deposit and monthly contribution are calculated for this category and slot. Property purchase costs, taxes and any separately disclosed programme fees are not included.</p>
               </div>
             </div>
 
@@ -903,14 +893,19 @@
         </p>
 
         <form id="join-form" onsubmit="handleJoinSubmit(event)" class="mt-6 space-y-4">
+          <input type="hidden" id="modal-slot-number" name="slotNumber" value="50" />
+          <div class="rounded-xl bg-thrifty-mint/70 border border-thrifty-forest/15 p-3 text-sm">
+            <div class="font-bold text-thrifty-forest" id="modal-slot-summary">Selected cohort slot: #50</div>
+            <div class="text-xs text-slate-600 mt-1" id="modal-deposit-threshold">Required deposit will be calculated for your selected slot.</div>
+          </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Legal Name</label>
-            <input type="text" required placeholder="e.g. Sarah Jenkins" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
+            <input id="applicant-name" name="fullName" type="text" autocomplete="name" required maxlength="120" placeholder="e.g. Sarah Jenkins" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
           </div>
 
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">UK Email Address</label>
-            <input type="email" required placeholder="sarah@example.co.uk" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
+            <input id="applicant-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="sarah@example.co.uk" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
           </div>
 
           <div>
@@ -925,16 +920,17 @@
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Available Deposit (£)</label>
-              <input id="modal-deposit-input" type="number" min="10000" step="1000" value="60000" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
+              <input id="modal-deposit-input" name="availableDeposit" type="number" min="0" step="100" value="60000" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
             </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Net Monthly Income (£)</label>
-              <input id="modal-income-input" type="number" min="1500" step="100" value="5800" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
+              <input id="modal-income-input" name="netMonthlyIncome" type="number" min="0" step="100" value="5800" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
             </div>
           </div>
 
-          <button type="submit" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm bg-thrifty-forest text-white hover:bg-thrifty-emerald shadow-md transition mt-2">
-            Activate Free General Account &amp; Run Pre-Check
+          <p id="join-error" class="hidden text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3" role="alert"></p>
+          <button id="join-submit" type="submit" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm bg-thrifty-forest text-white hover:bg-thrifty-emerald shadow-md transition mt-2">
+            Submit Free Registration &amp; Slot Request
           </button>
         </form>
       </div>
@@ -946,7 +942,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 class="font-display font-extrabold text-2xl text-slate-900">Welcome to Thrifty!</h3>
+        <h3 class="font-display font-extrabold text-2xl text-slate-900">Registration received</h3>
         <p id="modal-eligibility-msg" class="mt-3 text-sm text-slate-600 leading-relaxed bg-thrifty-alabaster p-4 rounded-2xl border border-slate-200"></p>
         <button onclick="closeJoinModal()" class="mt-6 w-full py-3.5 px-6 rounded-xl font-bold text-sm bg-thrifty-forest text-white hover:bg-thrifty-emerald transition">
           Return to Thrifty Overview
@@ -957,163 +953,206 @@
 
   <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
   <script>
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-    });
-
-    // TVC & Slot Affordability Calculator State
+    // Public calculator and registration interface. Slot availability is always read from the API.
+    const API_BASE = (window.THRIFTY_API_BASE_URL || "").replace(/\\/$/, "");
+    const apiUrl = (path) => API_BASE + path;
     let selectedPrice = 300000;
     let selectedSlot = 50;
-    let selectedSpread = 25; // percentage (+/-)
+    let selectedSpread = 25;
+    let slotAvailability = null;
+    let availabilityCategory = null;
 
-    const formatGBP = (val) => {
-      return '£' + Math.round(val).toLocaleString('en-GB');
-    };
+    const formatGBP = (value) => new Intl.NumberFormat('en-GB', {
+      style: 'currency', currency: 'GBP', maximumFractionDigits: 0
+    }).format(Math.round(value));
+    const categoryKey = (price) => price === 200000 ? 'tier1' : price === 300000 ? 'tier2' : 'tier3';
+    const categoryLabel = (price) => price === 200000 ? 'Tier 1: Starter / Regional (£200k)' :
+      price === 300000 ? 'Tier 2: UK Median Family (£300k)' : 'Tier 3: London / Executive (£450k)';
+    const minIncomeFor = (price) => price === 200000 ? 3800 : price === 300000 ? 5500 : 8000;
+    const tvcMultiplier = (slot, spread) => 1 + (1 - (2 * (slot - 1)) / 99) * (spread / 100);
+    const requiredDeposit = (price, slot, spread) => price * .20 * tvcMultiplier(slot, spread);
+    const requiredMonthly = (price, slot, spread) => (price * .80 / 100) * tvcMultiplier(slot, spread);
 
-    function updateCalculator() {
-      // Linear TVC weight from +spread% at Slot 1 down to -spread% at Slot 100
-      // Normalized position p goes from +1 (Slot 1) to -1 (Slot 100)
-      const p = 1 - (2 * (selectedSlot - 1)) / 99;
-      const tvcMultiplier = 1 + (p * (selectedSpread / 100));
-
-      const avgDeposit = selectedPrice * 0.20;
-      const avgMonthly = (selectedPrice * 0.80) / 100;
-
-      const userDeposit = avgDeposit * tvcMultiplier;
-      const userMonthly = avgMonthly * tvcMultiplier;
-      const userTotal = userDeposit + (userMonthly * 100);
-      const tvcDiff = userTotal - selectedPrice;
-
-      // Traditional 35-year (420 mo) mortgage at 5.5% APR comparison
-      const monthlyRate = 0.055 / 12;
-      const nPayments = 420;
-      const mortgageMonthly = selectedPrice * (monthlyRate * Math.pow(1 + monthlyRate, nPayments)) / (Math.pow(1 + monthlyRate, nPayments) - 1);
-      const totalMortgageInterest = (mortgageMonthly * nPayments) - selectedPrice;
-
-      // Update UI badges & outputs
-      const tierName = selectedPrice === 200000 ? 'Tier 1' : selectedPrice === 300000 ? 'Tier 2' : 'Tier 3';
-      document.getElementById('calc-tier-heading').textContent = `${tierName}: ${formatGBP(selectedPrice)} Property Pool`;
-      document.getElementById('slot-badge').textContent = `Slot #${selectedSlot} (Month ${selectedSlot})`;
-      document.getElementById('calc-tvc-factor').textContent = `${tvcMultiplier.toFixed(2)}× TVC Weight`;
-
-      document.getElementById('out-deposit').textContent = formatGBP(userDeposit);
-      document.getElementById('out-monthly').textContent = formatGBP(userMonthly);
-      document.getElementById('out-total').textContent = formatGBP(userTotal);
-
-      const diffEl = document.getElementById('out-tvc-diff');
-      if (Math.abs(tvcDiff) < 150) {
-        diffEl.textContent = '£0 (Exact Principal Parity)';
-        diffEl.className = 'font-bold text-white';
-      } else if (tvcDiff > 0) {
-        diffEl.textContent = `+${formatGBP(tvcDiff)} TVC Early-Access Premium`;
-        diffEl.className = 'font-bold text-amber-300';
-      } else {
-        diffEl.textContent = `-${formatGBP(Math.abs(tvcDiff))} TVC Waiting Discount`;
-        diffEl.className = 'font-bold text-emerald-300';
+    async function loadSlotAvailability() {
+      const status = document.getElementById('slot-availability-status');
+      slotAvailability = null;
+      availabilityCategory = null;
+      renderSlotGrid();
+      status.textContent = 'Checking live slot availability…';
+      try {
+        const response = await fetch(apiUrl('/api/slots?category=' + encodeURIComponent(categoryKey(selectedPrice))), {
+          headers: { 'Accept': 'application/json' }
+        });
+        if (!response.ok) throw new Error('Slot availability service returned ' + response.status);
+        const data = await response.json();
+        if (!Array.isArray(data.slots)) throw new Error('Invalid slot availability response');
+        slotAvailability = new Map(data.slots.map(item => [Number(item.slotNumber), item.status]));
+        availabilityCategory = categoryKey(selectedPrice);
+        status.textContent = 'Live availability loaded. Taken or reserved positions are disabled.';
+        if (slotAvailability.get(selectedSlot) === 'taken' || slotAvailability.get(selectedSlot) === 'reserved') {
+          const next = data.slots.find(item => item.status === 'available');
+          if (next) selectedSlot = Number(next.slotNumber);
+        }
+      } catch (error) {
+        status.textContent = 'Live availability is not connected yet. You can explore the calculator, but a slot cannot be reserved until the registration service is online.';
       }
+      renderSlotGrid();
+      updateCalculator();
+    }
 
-      document.getElementById('out-mortgage-saved').textContent = formatGBP(totalMortgageInterest);
-
-      // Update persona note
-      const noteEl = document.getElementById('slot-persona-note');
-      if (selectedSlot <= 25) {
-        noteEl.textContent = `Early-access seat: You receive ${formatGBP(selectedPrice)} in Month ${selectedSlot} and stop paying external rent years early, paying a TVC premium that subsidizes waiting members.`;
-      } else if (selectedSlot <= 75) {
-        noteEl.textContent = `Balanced mid-cohort seat: You acquire your property in Year ${Math.ceil(selectedSlot / 12)} near exact 100% principal cost with zero bank interest.`;
-      } else {
-        noteEl.textContent = `Discounted late-cohort seat: Your upfront deposit and monthly payment are reduced by up to ${selectedSpread}% to offset rent while waiting—saving ${formatGBP(Math.abs(tvcDiff))} off face value.`;
+    function renderSlotGrid() {
+      const grid = document.getElementById('slot-grid');
+      if (!grid) return;
+      grid.replaceChildren();
+      for (let number = 1; number <= 100; number += 1) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'slot-option';
+        button.textContent = String(number);
+        button.setAttribute('aria-label', 'Slot ' + number);
+        const status = availabilityCategory === categoryKey(selectedPrice) && slotAvailability
+          ? slotAvailability.get(number) || 'unavailable'
+          : 'unknown';
+        if (status === 'taken' || status === 'reserved' || status === 'unavailable') {
+          button.classList.add('is-taken');
+          button.disabled = true;
+          button.title = status === 'reserved' ? 'Reserved' : 'Taken or unavailable';
+          button.setAttribute('aria-label', 'Slot ' + number + ', unavailable');
+        } else if (status === 'unknown') {
+          button.classList.add('is-unknown');
+          button.title = 'Availability not verified; planning selection only';
+        } else {
+          button.title = 'Available';
+        }
+        if (number === selectedSlot) {
+          button.classList.add('is-selected');
+          button.setAttribute('aria-pressed', 'true');
+        } else {
+          button.setAttribute('aria-pressed', 'false');
+        }
+        button.addEventListener('click', () => {
+          if (button.disabled) return;
+          selectedSlot = number;
+          updateCalculator();
+          renderSlotGrid();
+        });
+        grid.appendChild(button);
       }
     }
 
-    // Tier Button Listeners
-    document.querySelectorAll('.tier-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedPrice = Number(btn.dataset.price);
-        document.querySelectorAll('.tier-btn').forEach(b => {
-          b.className = 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700 hover:border-thrifty-forest transition text-center';
+    function updateCalculator() {
+      const factor = tvcMultiplier(selectedSlot, selectedSpread);
+      const deposit = requiredDeposit(selectedPrice, selectedSlot, selectedSpread);
+      const monthly = requiredMonthly(selectedPrice, selectedSlot, selectedSpread);
+      const tierName = selectedPrice === 200000 ? 'Tier 1' : selectedPrice === 300000 ? 'Tier 2' : 'Tier 3';
+      document.getElementById('calc-tier-heading').textContent = tierName + ': ' + formatGBP(selectedPrice) + ' Property Pool';
+      document.getElementById('slot-badge').textContent = 'Slot #' + selectedSlot + ' (Month ' + selectedSlot + ')';
+      document.getElementById('calc-tvc-factor').textContent = factor.toFixed(2) + '× TVC Weight';
+      document.getElementById('out-deposit').textContent = formatGBP(deposit);
+      document.getElementById('out-monthly').textContent = formatGBP(monthly);
+      document.getElementById('out-slot-position').textContent = 'Slot #' + selectedSlot + ' · Month ' + selectedSlot;
+
+      const note = selectedSlot <= 25
+        ? 'Early-access position: your slot has a higher TVC weighting in return for an earlier scheduled property allocation.'
+        : selectedSlot <= 75
+          ? 'Mid-cohort position: your TVC weighting is closer to the category baseline.'
+          : 'Later position: your TVC weighting reduces the deposit and monthly contribution compared with the category baseline.';
+      document.getElementById('slot-persona-note').textContent = note;
+
+      const selectedTier = document.getElementById('modal-tier-select');
+      if (selectedTier) selectedTier.value = categoryLabel(selectedPrice);
+      const hiddenSlot = document.getElementById('modal-slot-number');
+      if (hiddenSlot) hiddenSlot.value = String(selectedSlot);
+      const modalSlot = document.getElementById('modal-slot-summary');
+      if (modalSlot) modalSlot.textContent = 'Selected cohort slot: #' + selectedSlot + ' · ' + categoryLabel(selectedPrice);
+      const threshold = document.getElementById('modal-deposit-threshold');
+      if (threshold) threshold.textContent = 'Minimum deposit for this slot: ' + formatGBP(deposit) + ' · Minimum net household income: ' + formatGBP(minIncomeFor(selectedPrice)) + ' per month.';
+      const depositInput = document.getElementById('modal-deposit-input');
+      if (depositInput) depositInput.min = String(Math.ceil(deposit));
+    }
+
+    document.querySelectorAll('.tier-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        selectedPrice = Number(button.dataset.price);
+        document.querySelectorAll('.tier-btn').forEach(item => {
+          const active = item === button;
+          item.className = active
+            ? 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition text-center'
+            : 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700 hover:border-thrifty-forest transition text-center';
         });
-        btn.className = 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition text-center';
+        selectedSlot = 50;
         updateCalculator();
+        loadSlotAvailability();
       });
     });
 
-    // Slot Slider Listener
-    document.getElementById('slot-slider').addEventListener('input', (e) => {
-      selectedSlot = Number(e.target.value);
-      updateCalculator();
-    });
-
-    // Spread Button Listeners
-    document.querySelectorAll('.spread-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedSpread = Number(btn.dataset.spread);
-        document.getElementById('spread-label').textContent = `±${selectedSpread}% TVC Spread`;
-        document.querySelectorAll('.spread-btn').forEach(b => {
-          b.className = 'spread-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 text-slate-700 hover:border-thrifty-forest transition';
+    document.querySelectorAll('.spread-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        selectedSpread = Number(button.dataset.spread);
+        document.getElementById('spread-label').textContent = '±' + selectedSpread + '% TVC Spread';
+        document.querySelectorAll('.spread-btn').forEach(item => {
+          item.className = item === button
+            ? 'spread-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition'
+            : 'spread-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 text-slate-700 hover:border-thrifty-forest transition';
         });
-        btn.className = 'spread-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition';
         updateCalculator();
       });
     });
 
     function selectTierAndCalc(price, tierLabel) {
       selectedPrice = price;
-      document.querySelectorAll('.tier-btn').forEach(b => {
-        if (Number(b.dataset.price) === price) {
-          b.className = 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition text-center';
-        } else {
-          b.className = 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700 hover:border-thrifty-forest transition text-center';
-        }
+      document.querySelectorAll('.tier-btn').forEach(button => {
+        const active = Number(button.dataset.price) === price;
+        button.className = active
+          ? 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition text-center'
+          : 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700 hover:border-thrifty-forest transition text-center';
       });
       updateCalculator();
+      loadSlotAvailability();
       openJoinModal(tierLabel);
     }
 
-    // FAQ Accordion Logic
     document.querySelectorAll('.faq-toggle').forEach(button => {
       button.addEventListener('click', () => {
         const content = button.nextElementSibling;
-        const icon = button.querySelector('.faq-icon');
         const isOpen = !content.classList.contains('hidden');
-
-        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
-        document.querySelectorAll('.faq-icon').forEach(i => {
-          i.textContent = '+';
-          i.classList.remove('rotate-45');
-        });
-
+        document.querySelectorAll('.faq-content').forEach(item => item.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(icon => { icon.textContent = '+'; });
         if (!isOpen) {
           content.classList.remove('hidden');
-          icon.textContent = '×';
+          button.querySelector('.faq-icon').textContent = '×';
         }
       });
     });
 
-    // Join Modal Controls
     const joinModal = document.getElementById('join-modal');
     const modalFormView = document.getElementById('modal-form-view');
     const modalSuccessView = document.getElementById('modal-success-view');
+    const joinError = document.getElementById('join-error');
 
     function openJoinModal(defaultTier) {
       modalFormView.classList.remove('hidden');
       modalSuccessView.classList.add('hidden');
       if (defaultTier) {
-        document.getElementById('modal-tier-select').value = defaultTier;
+        const option = Array.from(document.getElementById('modal-tier-select').options).find(item => item.value === defaultTier);
+        if (option) {
+          document.getElementById('modal-tier-select').value = defaultTier;
+          const match = defaultTier.includes('Tier 1') ? 200000 : defaultTier.includes('Tier 3') ? 450000 : 300000;
+          if (match !== selectedPrice) {
+            selectedPrice = match;
+            selectedSlot = 50;
+            loadSlotAvailability();
+          }
+        }
       }
+      if (joinError) { joinError.classList.add('hidden'); joinError.textContent = ''; }
+      updateCalculator();
       joinModal.classList.remove('hidden');
       joinModal.classList.add('flex');
     }
 
     function openJoinModalFromCalc() {
-      const tierLabel = selectedPrice === 200000
-        ? 'Tier 1: Starter / Regional (£200k)'
-        : selectedPrice === 300000
-          ? 'Tier 2: UK Median Family (£300k)'
-          : 'Tier 3: London / Executive (£450k)';
-      openJoinModal(tierLabel);
+      openJoinModal(categoryLabel(selectedPrice));
     }
 
     function closeJoinModal() {
@@ -1121,42 +1160,73 @@
       joinModal.classList.remove('flex');
     }
 
-    function handleJoinSubmit(e) {
-      e.preventDefault();
-      const tier = document.getElementById('modal-tier-select').value;
+    async function handleJoinSubmit(event) {
+      event.preventDefault();
+      const submit = document.getElementById('join-submit');
+      const tierValue = document.getElementById('modal-tier-select').value;
+      const price = tierValue.includes('Tier 1') ? 200000 : tierValue.includes('Tier 3') ? 450000 : 300000;
+      const slotNumber = Number(document.getElementById('modal-slot-number').value);
       const deposit = Number(document.getElementById('modal-deposit-input').value);
       const income = Number(document.getElementById('modal-income-input').value);
-
-      let minIncome = 3800;
-      let minDeposit = 30000;
-      if (tier.includes('Tier 2')) {
-        minIncome = 5500;
-        minDeposit = 45000;
-      } else if (tier.includes('Tier 3')) {
-        minIncome = 8000;
-        minDeposit = 67500;
+      const minimumDeposit = requiredDeposit(price, slotNumber, selectedSpread);
+      const minimumIncome = minIncomeFor(price);
+      if (deposit < minimumDeposit || income < minimumIncome) {
+        joinError.textContent = 'The figures entered do not meet the current indicative requirements for this category and slot. Required deposit: ' + formatGBP(minimumDeposit) + '; minimum net monthly household income: ' + formatGBP(minimumIncome) + '.';
+        joinError.classList.remove('hidden');
+        return;
       }
-
-      const qualifies = income >= minIncome && deposit >= minDeposit;
-      const msgEl = document.getElementById('modal-eligibility-msg');
-
-      if (qualifies) {
-        msgEl.innerHTML = `Your <strong>Free General Member</strong> account is active, and your financial profile preliminarily meets the qualification threshold for <strong>${tier}</strong>. Check your inbox to complete digital KYC/AML verification and lock your 100-month cohort slot.`;
-      } else {
-        msgEl.innerHTML = `Your <strong>Free General Member</strong> account is active! Based on your entered figures, you may qualify immediately for <strong>Tier 1 (£200k)</strong> or late-slot TVC seats once you build your deposit toward £${minDeposit.toLocaleString('en-GB')}. Our onboarding team has sent your tailored pathway.`;
+      submit.disabled = true;
+      submit.textContent = 'Submitting registration…';
+      joinError.classList.add('hidden');
+      try {
+        const response = await fetch(apiUrl('/api/registrations'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            fullName: document.getElementById('applicant-name').value.trim(),
+            email: document.getElementById('applicant-email').value.trim(),
+            category: categoryKey(price),
+            slotNumber,
+            availableDeposit: deposit,
+            netMonthlyIncome: income
+          })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || 'Registration could not be submitted. Please try again.');
+        document.getElementById('modal-eligibility-msg').textContent =
+          'Your free registration request has been recorded for ' + categoryLabel(price) + ', slot #' + slotNumber +
+          '. This is a request pending review, not confirmed cohort membership or a final slot allocation. Reference: ' + data.reference + '.';
+        modalFormView.classList.add('hidden');
+        modalSuccessView.classList.remove('hidden');
+        await loadSlotAvailability();
+      } catch (error) {
+        joinError.textContent = error.message || 'The registration service is unavailable. No slot has been reserved.';
+        joinError.classList.remove('hidden');
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Submit Free Registration & Slot Request';
       }
-
-      modalFormView.classList.add('hidden');
-      modalSuccessView.classList.remove('hidden');
     }
 
-    // Close modal when clicking backdrop
-    joinModal.addEventListener('click', (e) => {
-      if (e.target === joinModal) closeJoinModal();
+    joinModal.addEventListener('click', event => {
+      if (event.target === joinModal) closeJoinModal();
     });
 
-    // Initialize calculator on load
+    document.getElementById('modal-tier-select').addEventListener('change', event => {
+      const value = event.target.value;
+      selectedPrice = value.includes('Tier 1') ? 200000 : value.includes('Tier 3') ? 450000 : 300000;
+      selectedSlot = 50;
+      updateCalculator();
+      loadSlotAvailability();
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    }
+
     updateCalculator();
-  </script>
-</body>
+    loadSlotAvailability();
+  </script></body>
 </html>
