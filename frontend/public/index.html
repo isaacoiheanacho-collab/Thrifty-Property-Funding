@@ -1188,7 +1188,8 @@
             category: categoryKey(price),
             slotNumber,
             availableDeposit: deposit,
-            netMonthlyIncome: income
+            netMonthlyIncome: income,
+            tvcSpreadPercent: selectedSpread
           })
         });
         const data = await response.json().catch(() => ({}));
