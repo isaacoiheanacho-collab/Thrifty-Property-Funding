@@ -8,7 +8,7 @@ import { randomBytes } from "node:crypto";
 
 const app = express();
 const port = Number(process.env.PORT ?? 4000);
-const host = process.env.HOST ?? "127.0.0.1";
+const host = process.env.HOST ?? "0.0.0.0";
 const publicDirectory = path.resolve(__dirname, "../../frontend/public");
 const pool = process.env.DATABASE_URL ? new Pool({
   connectionString: process.env.DATABASE_URL,
