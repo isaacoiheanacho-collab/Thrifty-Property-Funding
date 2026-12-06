@@ -64,6 +64,10 @@
   .slot-legend.checking { background:#f59e0b; }
   @media (max-width:420px) { #slot-grid { gap:.3rem; } .slot-option { min-height:2rem; font-size:.68rem; } }
 </style>
+<style>
+  #slot-slider { width:100%; accent-color:#0F3D2E; cursor:pointer; }
+  #slot-slider:focus-visible { outline:2px solid #0F3D2E; outline-offset:4px; }
+</style>
 </head>
 <body class="bg-thrifty-alabaster text-thrifty-slate antialiased selection:bg-thrifty-forest selection:text-white">
 
@@ -598,22 +602,20 @@
               </div>
             </div>
 
-            <!-- Live slot selection (1 to 100) -->
+            <!-- Individual slot calculator: illustrative only, no availability lookup -->
             <div>
               <div class="flex items-center justify-between mb-2 gap-3">
-                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  2. Choose Your Cohort Slot (#1 – #100)
+                <label for="slot-slider" class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  2. Select your preferred slot (1–100)
                 </label>
                 <span id="slot-badge" class="px-3 py-1 rounded-full bg-thrifty-forest text-white text-xs font-bold whitespace-nowrap">Slot #50</span>
               </div>
-              <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500 mb-3">
-                <span><i class="slot-legend available"></i> Available</span>
-                <span><i class="slot-legend taken"></i> Taken</span>
-                <span><i class="slot-legend checking"></i> Checking</span>
+              <input id="slot-slider" type="range" min="1" max="100" step="1" value="50" class="w-full" aria-label="Select cohort slot from 1 to 100" />
+              <div class="flex justify-between text-xs text-slate-500 font-medium mt-2">
+                <span>Slot 1 · Earliest</span>
+                <span>Slot 100 · Latest</span>
               </div>
-              <div id="slot-grid" role="group" aria-label="Choose one of 100 cohort slots"></div>
-              <p id="slot-availability-status" class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/70" aria-live="polite">Checking live slot availability…</p>
-              <p id="slot-persona-note" class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/70">Select a slot to see your personal deposit and monthly contribution.</p>
+              <p id="slot-persona-note" class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/70">Illustrative calculation only. This does not check or reserve slot availability.</p>
             </div>
 
             <!-- TVC Spread Selector -->
@@ -966,92 +968,19 @@
   <script src="./assets/js/runtime-config.js"></script>
   <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
   <script>
-    // Public calculator and registration interface. Slot availability is always read from the API.
-    const API_BASE = (window.THRIFTY_API_BASE_URL || "").replace(/\\/$/, "");
-    const apiUrl = (path) => API_BASE + path;
+    // Individual property acquisition calculator. It performs no slot-availability or registration API calls.
     let selectedPrice = 300000;
     let selectedSlot = 50;
     let selectedSpread = 25;
-    let slotAvailability = null;
-    let availabilityCategory = null;
 
     const formatGBP = (value) => new Intl.NumberFormat('en-GB', {
       style: 'currency', currency: 'GBP', maximumFractionDigits: 0
     }).format(Math.round(value));
-    const categoryKey = (price) => price === 200000 ? 'tier1' : price === 300000 ? 'tier2' : 'tier3';
     const categoryLabel = (price) => price === 200000 ? 'Tier 1: Starter / Regional (£200k)' :
       price === 300000 ? 'Tier 2: UK Median Family (£300k)' : 'Tier 3: London / Executive (£450k)';
-    const minIncomeFor = (price) => price === 200000 ? 3800 : price === 300000 ? 5500 : 8000;
     const tvcMultiplier = (slot, spread) => 1 + (1 - (2 * (slot - 1)) / 99) * (spread / 100);
     const requiredDeposit = (price, slot, spread) => price * .20 * tvcMultiplier(slot, spread);
     const requiredMonthly = (price, slot, spread) => (price * .80 / 100) * tvcMultiplier(slot, spread);
-
-    async function loadSlotAvailability() {
-      const status = document.getElementById('slot-availability-status');
-      slotAvailability = null;
-      availabilityCategory = null;
-      renderSlotGrid();
-      status.textContent = 'Checking live slot availability…';
-      try {
-        const response = await fetch(apiUrl('/api/slots?category=' + encodeURIComponent(categoryKey(selectedPrice))), {
-          headers: { 'Accept': 'application/json' }
-        });
-        if (!response.ok) throw new Error('Slot availability service returned ' + response.status);
-        const data = await response.json();
-        if (!Array.isArray(data.slots)) throw new Error('Invalid slot availability response');
-        slotAvailability = new Map(data.slots.map(item => [Number(item.slotNumber), item.status]));
-        availabilityCategory = categoryKey(selectedPrice);
-        status.textContent = 'Live availability loaded. Taken or reserved positions are disabled.';
-        if (['taken', 'reserved', 'confirmed', 'pending_review'].includes(slotAvailability.get(selectedSlot))) {
-          const next = data.slots.find(item => item.status === 'available');
-          if (next) selectedSlot = Number(next.slotNumber);
-        }
-      } catch (error) {
-        status.textContent = 'Live availability is not connected yet. You can explore the calculator, but a slot cannot be reserved until the registration service is online.';
-      }
-      renderSlotGrid();
-      updateCalculator();
-    }
-
-    function renderSlotGrid() {
-      const grid = document.getElementById('slot-grid');
-      if (!grid) return;
-      grid.replaceChildren();
-      for (let number = 1; number <= 100; number += 1) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'slot-option';
-        button.textContent = String(number);
-        button.setAttribute('aria-label', 'Slot ' + number);
-        const status = availabilityCategory === categoryKey(selectedPrice) && slotAvailability
-          ? slotAvailability.get(number) || 'unavailable'
-          : 'unknown';
-        if (['taken', 'reserved', 'confirmed', 'pending_review', 'unavailable'].includes(status)) {
-          button.classList.add('is-taken');
-          button.disabled = true;
-          button.title = status === 'reserved' ? 'Reserved' : 'Taken or unavailable';
-          button.setAttribute('aria-label', 'Slot ' + number + ', unavailable');
-        } else if (status === 'unknown') {
-          button.classList.add('is-unknown');
-          button.title = 'Availability not verified; planning selection only';
-        } else {
-          button.title = 'Available';
-        }
-        if (number === selectedSlot) {
-          button.classList.add('is-selected');
-          button.setAttribute('aria-pressed', 'true');
-        } else {
-          button.setAttribute('aria-pressed', 'false');
-        }
-        button.addEventListener('click', () => {
-          if (button.disabled) return;
-          selectedSlot = number;
-          updateCalculator();
-          renderSlotGrid();
-        });
-        grid.appendChild(button);
-      }
-    }
 
     function updateCalculator() {
       const factor = tvcMultiplier(selectedSlot, selectedSpread);
@@ -1059,29 +988,14 @@
       const monthly = requiredMonthly(selectedPrice, selectedSlot, selectedSpread);
       const tierName = selectedPrice === 200000 ? 'Tier 1' : selectedPrice === 300000 ? 'Tier 2' : 'Tier 3';
       document.getElementById('calc-tier-heading').textContent = tierName + ': ' + formatGBP(selectedPrice) + ' Property Pool';
-      document.getElementById('slot-badge').textContent = 'Slot #' + selectedSlot + ' (Month ' + selectedSlot + ')';
+      document.getElementById('slot-badge').textContent = 'Slot #' + selectedSlot;
       document.getElementById('calc-tvc-factor').textContent = factor.toFixed(2) + '× TVC Weight';
       document.getElementById('out-deposit').textContent = formatGBP(deposit);
       document.getElementById('out-monthly').textContent = formatGBP(monthly);
-      document.getElementById('out-slot-position').textContent = 'Slot #' + selectedSlot + ' · Month ' + selectedSlot;
-
-      const note = selectedSlot <= 25
-        ? 'Early-access position: your slot has a higher TVC weighting in return for an earlier scheduled property allocation.'
-        : selectedSlot <= 75
-          ? 'Mid-cohort position: your TVC weighting is closer to the category baseline.'
-          : 'Later position: your TVC weighting reduces the deposit and monthly contribution compared with the category baseline.';
-      document.getElementById('slot-persona-note').textContent = note;
-
-      const selectedTier = document.getElementById('modal-tier-select');
-      if (selectedTier) selectedTier.value = categoryLabel(selectedPrice);
-      const hiddenSlot = document.getElementById('modal-slot-number');
-      if (hiddenSlot) hiddenSlot.value = String(selectedSlot);
-      const modalSlot = document.getElementById('modal-slot-summary');
-      if (modalSlot) modalSlot.textContent = 'Selected cohort slot: #' + selectedSlot + ' · ' + categoryLabel(selectedPrice);
-      const threshold = document.getElementById('modal-deposit-threshold');
-      if (threshold) threshold.textContent = 'Minimum deposit for this slot: ' + formatGBP(deposit) + ' · Minimum net household income: ' + formatGBP(minIncomeFor(selectedPrice)) + ' per month.';
-      const depositInput = document.getElementById('modal-deposit-input');
-      if (depositInput) depositInput.min = String(Math.ceil(deposit));
+      const position = document.getElementById('out-slot-position');
+      if (position) position.textContent = 'Slot #' + selectedSlot;
+      document.getElementById('slot-persona-note').textContent =
+        'Illustrative TVC calculation for slot #' + selectedSlot + '. This does not check or reserve slot availability.';
     }
 
     document.querySelectorAll('.tier-btn').forEach(button => {
@@ -1093,10 +1007,13 @@
             ? 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition text-center'
             : 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700 hover:border-thrifty-forest transition text-center';
         });
-        selectedSlot = 50;
         updateCalculator();
-        loadSlotAvailability();
       });
+    });
+
+    document.getElementById('slot-slider').addEventListener('input', event => {
+      selectedSlot = Number(event.target.value);
+      updateCalculator();
     });
 
     document.querySelectorAll('.spread-btn').forEach(button => {
@@ -1121,8 +1038,7 @@
           : 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700 hover:border-thrifty-forest transition text-center';
       });
       updateCalculator();
-      loadSlotAvailability();
-      openJoinModal(tierLabel);
+      if (typeof openJoinModal === 'function') openJoinModal(tierLabel);
     }
 
     document.querySelectorAll('.faq-toggle').forEach(button => {
@@ -1148,18 +1064,9 @@
       modalSuccessView.classList.add('hidden');
       if (defaultTier) {
         const option = Array.from(document.getElementById('modal-tier-select').options).find(item => item.value === defaultTier);
-        if (option) {
-          document.getElementById('modal-tier-select').value = defaultTier;
-          const match = defaultTier.includes('Tier 1') ? 200000 : defaultTier.includes('Tier 3') ? 450000 : 300000;
-          if (match !== selectedPrice) {
-            selectedPrice = match;
-            selectedSlot = 50;
-            loadSlotAvailability();
-          }
-        }
+        if (option) document.getElementById('modal-tier-select').value = defaultTier;
       }
       if (joinError) { joinError.classList.add('hidden'); joinError.textContent = ''; }
-      updateCalculator();
       joinModal.classList.remove('hidden');
       joinModal.classList.add('flex');
     }
@@ -1178,13 +1085,11 @@
       const submit = document.getElementById('join-submit');
       const tierValue = document.getElementById('modal-tier-select').value;
       const price = tierValue.includes('Tier 1') ? 200000 : tierValue.includes('Tier 3') ? 450000 : 300000;
-      const slotNumber = Number(document.getElementById('modal-slot-number').value);
       const deposit = Number(document.getElementById('modal-deposit-input').value);
       const income = Number(document.getElementById('modal-income-input').value);
-      const minimumDeposit = requiredDeposit(price, slotNumber, selectedSpread);
-      const minimumIncome = minIncomeFor(price);
-      if (deposit < minimumDeposit || income < minimumIncome) {
-        joinError.textContent = 'The figures entered do not meet the current indicative requirements for this category and slot. Required deposit: ' + formatGBP(minimumDeposit) + '; minimum net monthly household income: ' + formatGBP(minimumIncome) + '.';
+      const minIncome = price === 200000 ? 3800 : price === 300000 ? 5500 : 8000;
+      if (deposit < price * .2 || income < minIncome) {
+        joinError.textContent = 'The figures entered do not meet the indicative entry requirements for this category. Base deposit: ' + formatGBP(price * .2) + '; minimum net monthly household income: ' + formatGBP(minIncome) + '.';
         joinError.classList.remove('hidden');
         return;
       }
@@ -1192,33 +1097,32 @@
       submit.textContent = 'Submitting registration…';
       joinError.classList.add('hidden');
       try {
-        const response = await fetch(apiUrl('/api/registrations'), {
+        const response = await fetch((window.THRIFTY_API_BASE_URL || '').replace(/\\/$/, '') + '/api/registrations', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
             fullName: document.getElementById('applicant-name').value.trim(),
             email: document.getElementById('applicant-email').value.trim(),
-            category: categoryKey(price),
-            slotNumber,
+            category: price === 200000 ? 'tier1' : price === 300000 ? 'tier2' : 'tier3',
+            slotNumber: 50,
             availableDeposit: deposit,
             netMonthlyIncome: income,
-            tvcSpreadPercent: selectedSpread
+            tvcSpreadPercent: 25
           })
         });
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data.error || 'Registration could not be submitted. Please try again.');
         document.getElementById('modal-eligibility-msg').textContent =
-          'Your free registration request has been recorded for ' + categoryLabel(price) + ', slot #' + slotNumber +
-          '. This is a request pending review, not confirmed cohort membership or a final slot allocation. Reference: ' + data.reference + '.';
+          'Your free registration request has been received for ' + categoryLabel(price) +
+          '. This is pending review, not confirmed membership. Reference: ' + data.reference + '.';
         modalFormView.classList.add('hidden');
         modalSuccessView.classList.remove('hidden');
-        await loadSlotAvailability();
       } catch (error) {
-        joinError.textContent = error.message || 'The registration service is unavailable. No slot has been reserved.';
+        joinError.textContent = error.message || 'The registration service is unavailable. No registration was recorded.';
         joinError.classList.remove('hidden');
       } finally {
         submit.disabled = false;
-        submit.textContent = 'Submit Free Registration & Slot Request';
+        submit.textContent = 'Submit Free Registration';
       }
     }
 
@@ -1229,9 +1133,7 @@
     document.getElementById('modal-tier-select').addEventListener('change', event => {
       const value = event.target.value;
       selectedPrice = value.includes('Tier 1') ? 200000 : value.includes('Tier 3') ? 450000 : 300000;
-      selectedSlot = 50;
       updateCalculator();
-      loadSlotAvailability();
     });
 
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -1241,6 +1143,5 @@
     }
 
     updateCalculator();
-    loadSlotAvailability();
-  </script></body>
+  </script>/body>
 </html>
