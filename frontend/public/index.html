@@ -460,6 +460,20 @@ input[type="range"]::-moz-range-thumb{
 
 /* Utility */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ============================= DEPOSIT FORMATION ============================= */
+.deposit-flow{padding:88px 0;background:#f1f0e8}
+.deposit-flow-head{max-width:760px;margin-bottom:34px}
+.deposit-flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.deposit-stage{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-sm)}
+.deposit-stage-kicker{display:inline-block;color:var(--gold-deep);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+.deposit-stage h3{font-size:22px;margin-bottom:12px}
+.deposit-stage p{font-size:14px;line-height:1.75;color:#59645d}
+.deposit-stage ul{padding-left:19px;margin:17px 0 0;color:#59645d;font-size:13px;line-height:1.8}
+.deposit-stage li+li{margin-top:8px}
+.deposit-flow-note{margin-top:22px;padding:18px 20px;border-left:3px solid var(--gold);background:rgba(255,255,255,.65);font-size:12px;line-height:1.75;color:#59645d}
+.deposit-flow-note strong{color:var(--ink)}
+@media(max-width:760px){.deposit-flow{padding:64px 0}.deposit-flow-grid{grid-template-columns:1fr}.deposit-stage{padding:23px}}
 </style>
 </head>
 <body>
@@ -474,6 +488,7 @@ input[type="range"]::-moz-range-thumb{
     <a href="#about">About</a>
     <a href="#model">The Model</a>
     <a href="#tiers">Property Tiers</a>
+      <a href="#deposits">Deposits &amp; Escrow</a>
     <a href="#explorer">100-Slot Explorer</a>
     <a href="#rules">Allocation Rules</a>
     <a href="#faq">FAQ</a>
@@ -576,7 +591,43 @@ input[type="range"]::-moz-range-thumb{
       <div>
         <span class="principle-num">01</span>
         <h3>Sole ownership only</h3>
-        <p>Each member takes sole title to their own home. No co-buying, no shared slots, no shared ownership interest.</p>
+        <p>Each member takes sole title to their own home. No co-buying, no sh<!-- ============================= DEPOSIT & COHORT FORMATION ============================= -->
+<section id="deposits" class="deposit-flow">
+  <div class="wrap">
+    <div class="deposit-flow-head">
+      <span class="section-kicker">Deposit &amp; Cohort Formation</span>
+      <h2 class="section-title">Your full deposit stays <em>with you</em> while the cohort fills</h2>
+      <p class="section-sub">A 100-member cohort may take time to form. The proposed two-stage process is designed to avoid asking early members to leave their full property deposit idle for an uncertain period, while still establishing a clear commitment before the cohort starts.</p>
+    </div>
+    <div class="deposit-flow-grid">
+      <article class="deposit-stage">
+        <span class="deposit-stage-kicker">Stage 1 · Cohort filling</span>
+        <h3>Keep your full deposit in your own bank account</h3>
+        <p>While the cohort is recruiting and being verified, members would retain control of their full slot deposit rather than transferring it months in advance.</p>
+        <ul>
+          <li>Complete identity, income and affordability checks for your proposed salary band.</li>
+          <li>Provide proof that your required slot deposit is available, using an agreed and secure verification process.</li>
+          <li>A proposed refundable reservation payment of £250–£500 would record commitment and FCFS priority, subject to the final terms and payment-provider arrangements.</li>
+          <li>The proposed formation window is 90 days. If the cohort does not fill, members would be able to request a full reservation-payment refund or choose to carry their priority forward, subject to the published rules.</li>
+        </ul>
+      </article>
+      <article class="deposit-stage">
+        <span class="deposit-stage-kicker">Stage 2 · Cohort ready to launch</span>
+        <h3>Transfer the full deposit only after cohort formation</h3>
+        <p>When 100 members have been verified and the cohort is ready, members would receive a formal funding notice before the contribution cycle begins.</p>
+        <ul>
+          <li>A proposed 14-calendar-day funding window gives all members time to transfer their full slot deposits.</li>
+          <li>Deposits would be paid directly to an appropriately authorised third-party provider under an independently reviewed client-money or safeguarding structure—not into Thrifty ROSCA's operating account.</li>
+          <li>If a member does not fund within the stated window, the cohort rules would set out the replacement and refund process before launch.</li>
+          <li>Funds would be released only in accordance with the agreed legal, payment and property-completion arrangements.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="deposit-flow-note"><strong>Important:</strong> The reservation amount, 90-day formation period, 14-day funding window, proof-of-funds method, refund process and third-party funds arrangement are proposed design terms, not a claim that an escrow provider has already been appointed or that a particular regulatory structure is in place. These terms must be confirmed through independent UK legal and regulatory advice and documented provider agreements before members are asked to pay.</p>
+  </div>
+</section>
+
+ared slots, no shared ownership interest.</p>
       </div>
       <div>
         <span class="principle-num">02</span>
@@ -824,6 +875,10 @@ input[type="range"]::-moz-range-thumb{
         <details>
           <summary>How are slots chosen? <span class="plus">+</span></summary>
           <p>Affordability first, then registration order. Members submit evidence of net income, rent and commitments; an affordability assessment determines the eligible band; within that band, first-come-first-served priority is based on completed verification and deposit commitment — not account creation alone.</p>
+        </details>
+        <details>
+          <summary>Where is my deposit held while the cohort is filling? <span class="plus">+</span></summary>
+          <p>Under the proposed process, your full slot deposit remains in your own bank account while the 100-member cohort is being formed. A separate refundable reservation payment may be used to record commitment and priority. Once the cohort is verified and ready to launch, members would be asked to transfer their full deposits directly to an appropriately authorised third-party provider under the final agreed funds-protection structure. The provider, terms, timing and refund arrangements must be confirmed before launch.</p>
         </details>
         <details>
           <summary>Does the explorer show live slot availability? <span class="plus">+</span></summary>
