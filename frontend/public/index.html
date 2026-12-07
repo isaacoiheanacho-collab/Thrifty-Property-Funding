@@ -881,33 +881,9 @@ input[type="range"]::-moz-range-thumb{
    ============================================================= */
 
 const TIERS = {
-  "150000": {
-    name: "£150k Tier",
-    sub: "Entry Regional · 100 members · 100 months",
-    target: 150000,
-    pool: 15000000,
-    slot1:   { deposit: 30000, monthly: 1875 },
-    slot50:  { deposit: 18864, monthly: 1318 },
-    slot100: { deposit: 7500,  monthly: 750  }
-  },
-  "200000": {
-    name: "£200k Tier",
-    sub: "Core Balanced · 100 members · 100 months",
-    target: 200000,
-    pool: 20000000,
-    slot1:   { deposit: 40000, monthly: 2500 },
-    slot50:  { deposit: 25152, monthly: 1758 },
-    slot100: { deposit: 10000, monthly: 1000 }
-  },
-  "250000": {
-    name: "£250k Tier",
-    sub: "Higher Regional · 100 members · 100 months",
-    target: 250000,
-    pool: 25000000,
-    slot1:   { deposit: 50000, monthly: 3350 },
-    slot50:  { deposit: 32677, monthly: 2187 },
-    slot100: { deposit: 15000, monthly: 1000 }
-  }
+  "150000": { name: "£150k Tier", sub: "£150,000 property value · 100 members · 100 months", target: 150000, pool: 15000000 },
+  "200000": { name: "£200k Tier", sub: "£200,000 property value · 100 members · 100 months", target: 200000, pool: 20000000 },
+  "250000": { name: "£250k Tier", sub: "£250,000 property value · 100 members · 100 months", target: 250000, pool: 25000000 }
 };
 
 const BANDS = [
@@ -941,33 +917,17 @@ function lerp(a, b, t) { return a + (b - a) * t; }
 
 function buildSlots(tierKey) {
   const cfg = TIERS[tierKey];
+  const baseDeposit = cfg.target * 0.13;
+  const baseMonthly = (cfg.target * 0.87) / 100;
+  const maxTvc = 7 / 13; // exact ratio behind the agreed +53.85% / -53.85% endpoints
   const out = [];
+
   for (let n = 1; n <= 100; n++) {
-    let dep, mo;
-    if (n === 1) {
-      dep = cfg.slot1.deposit; mo = cfg.slot1.monthly;
-    } else if (n === 50) {
-      dep = cfg.slot50.deposit; mo = cfg.slot50.monthly;
-    } else if (n === 100) {
-      dep = cfg.slot100.deposit; mo = cfg.slot100.monthly;
-    } else if (n < 50) {
-      const t = (n - 1) / 49;
-      dep = lerp(cfg.slot1.deposit, cfg.slot50.deposit, t);
-      mo  = lerp(cfg.slot1.monthly, cfg.slot50.monthly, t);
-    } else {
-      const t = (n - 50) / 50;
-      dep = lerp(cfg.slot50.deposit, cfg.slot100.deposit, t);
-      mo  = lerp(cfg.slot50.monthly, cfg.slot100.monthly, t);
-    }
-    const d = Math.round(dep);
-    const m = Math.round(mo);
-    out.push({
-      slot: n,
-      band: bandFor(n),
-      deposit: d,
-      monthly: m,
-      total: d + m * 100
-    });
+    const tvcAdjustment = maxTvc - ((n - 1) / 99) * (2 * maxTvc);
+    const multiplier = 1 + tvcAdjustment;
+    const deposit = Math.round(baseDeposit * multiplier);
+    const monthly = Math.round(baseMonthly * multiplier);
+    out.push({ slot:n, band:bandFor(n), tvcAdjustment, multiplier, deposit, monthly, total:deposit + monthly * 100 });
   }
   return out;
 }
@@ -976,7 +936,8 @@ function buildSlots(tierKey) {
 function renderTierCards() {
   const host = document.getElementById("tierCards");
   host.innerHTML = Object.entries(TIERS).map(([key, t]) => {
-    const a = (s) => t["slot" + s];
+    const slotRows = buildSlots(key);
+    const a = (s) => slotRows[s - 1];
     return `
       <article class="tier-card">
         <span class="tier-badge">Tier ${key === "150000" ? "1" : key === "200000" ? "2" : "3"} · ${t.sub.split(" · ")[0]}</span>
@@ -1113,32 +1074,45 @@ function updateFit() {
   document.getElementById("depositVal").textContent = gbp(depositReady);
 
   const slots = buildSlots(state.tier);
-  const s1 = slots[0], s50 = slots[49], s100 = slots[99];
+  // Supplied specification's illustrative monthly take-home benchmarks.
+  const bands = [
+    { key:"top", title:"Top Band (1–30)", pill:"band-top", minIncome:3627, minSlot:1, maxSlot:30 },
+    { key:"middle", title:"Middle Band (31–70)", pill:"band-mid", minIncome:2748, minSlot:31, maxSlot:70 },
+    { key:"entry", title:"Entry / Rent-Squeezed Band (71–100)", pill:"band-entry", minIncome:2129, minSlot:71, maxSlot:100 }
+  ];
+  const band = netIncome >= bands[0].minIncome ? bands[0]
+    : netIncome >= bands[1].minIncome ? bands[1]
+    : netIncome >= bands[2].minIncome ? bands[2] : null;
 
-  const waitingCapacity = Math.max(650, Math.round(netIncome * 0.55 - rent * 0.65));
-  const earlyCapacity = Math.round(netIncome * 0.62);
+  const pill = document.getElementById("fitPill");
+  const summary = document.getElementById("fitSummary");
+  const detail = document.getElementById("fitDetail");
 
-  let bandKey, title, pillCls, detail;
-
-  if (earlyCapacity >= s1.monthly && depositReady >= s1.deposit) {
-    bandKey = "top"; title = "Top Band (1–30)"; pillCls = "band-top";
-    detail = `Your net pay and ${gbp(depositReady)} deposit can support early-slot commitments in the ${TIERS[state.tier].name} (Slot 1: ${gbp(s1.deposit)} deposit + ${gbp(s1.monthly)}/mo). Earlier registration inside Top Band gives priority under FCFS.`;
-  } else if (waitingCapacity >= s50.monthly * 0.92 && depositReady >= s50.deposit * 0.85) {
-    bandKey = "middle"; title = "Middle Band (31–70)"; pillCls = "band-mid";
-    detail = `In the ${TIERS[state.tier].name}, mid-cohort slots (around Slot 50: ${gbp(s50.deposit)} + ${gbp(s50.monthly)}/mo) align better with your monthly room while covering ${gbp(rent)}/mo rent. FCFS applies within Middle Band.`;
-  } else {
-    bandKey = "entry"; title = "Entry / Rent-Squeezed (71–100)"; pillCls = "band-entry";
-    detail = `With ${gbp(rent)}/mo current rent and ${gbp(netIncome)}/mo take-home, late slots in the ${TIERS[state.tier].name} (down to ${gbp(s100.deposit)} + ${gbp(s100.monthly)}/mo at Slot 100) keep monthly pressure manageable while waiting.`;
+  if (!band) {
+    state.recommended = "entry";
+    pill.textContent = "Below illustrative income benchmarks";
+    pill.className = "band-pill band-entry";
+    summary.textContent = "The supplied income benchmarks begin at approximately £2,129 monthly take-home pay.";
+    detail.textContent = "This does not automatically exclude you. It means the supplied salary-band guide does not establish a fit; your full income, rent, commitments and deposit need individual assessment.";
+    return;
   }
 
-  state.recommended = bandKey;
-  const pill = document.getElementById("fitPill");
-  pill.textContent = title;
-  pill.className = "band-pill " + pillCls;
+  const bandSlots = slots.slice(band.minSlot - 1, band.maxSlot);
+  const minDeposit = Math.min(...bandSlots.map(x => x.deposit));
+  const maxDeposit = Math.max(...bandSlots.map(x => x.deposit));
+  const minMonthly = Math.min(...bandSlots.map(x => x.monthly));
+  const maxMonthly = Math.max(...bandSlots.map(x => x.monthly));
+  const depositFits = depositReady >= minDeposit;
+  const maxHousingOutflow = rent + maxMonthly;
+  const outflowShare = netIncome > 0 ? Math.round((maxHousingOutflow / netIncome) * 100) : 0;
 
-  document.getElementById("fitSummary").textContent =
-    `Estimated safe pool capacity: ~${gbp(waitingCapacity)}/mo while renting (up to ~${gbp(earlyCapacity)}/mo with early keys).`;
-  document.getElementById("fitDetail").textContent = detail;
+  state.recommended = band.key;
+  pill.textContent = band.title;
+  pill.className = "band-pill " + band.pill;
+  summary.textContent = `Indicative contribution range: ${gbp(minMonthly)}–${gbp(maxMonthly)}/mo; deposit range: ${gbp(minDeposit)}–${gbp(maxDeposit)}.`;
+
+  detail.textContent =
+    `${depositFits ? "Your available deposit covers the lowest deposit in this band." : "Your available deposit is below the lowest deposit in this band."} At the highest monthly contribution in this band, adding your current rent gives ${gbp(maxHousingOutflow)}/mo, around ${outflowShare}% of your take-home pay. These are indicative comparisons, not an approval: verified income, rent and other financial commitments must be assessed before a slot is approved.`;
 }
 
 /* ---------- wiring ---------- */
