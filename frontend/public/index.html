@@ -429,14 +429,6 @@ input[type="range"]::-moz-range-thumb{
 /* ============================= FAQ ============================= */
 .faq{padding:100px 0}
 .faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;margin-top:40px}
-.post-property-protection{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
-.post-property-protection h3{font-family:var(--serif);font-size:22px;line-height:1.25;margin:12px 0}
-.post-property-protection>p,.post-property-protection article p,.post-property-protection li{font-size:12px;line-height:1.75;color:var(--muted)}
-.post-property-protection article{margin-top:26px}
-.post-property-protection h4{font-size:13px;line-height:1.5;margin:0 0 10px;color:var(--ink)}
-.post-property-protection ul{padding-left:18px;margin:10px 0}
-.post-property-protection li{margin:9px 0}
-.post-property-protection li ul{margin-top:6px}
 .faq-list details{border-top:1px solid var(--line);padding:20px 0}
 .faq-list details:last-child{border-bottom:1px solid var(--line)}
 .faq-list summary{
@@ -870,16 +862,12 @@ input[type="range"]::-moz-range-thumb{
     <h2 class="section-title">The model, <em>explained</em></h2>
 
     <div class="faq-grid">
-      <div class="faq-side-notes">
+      <div>
         <p class="section-sub" style="margin-top:0">Answers to common questions about membership, deposits, slot allocation and how each cohort operates.</p>
 
-        <div class="post-property-protection">
-          <span class="section-kicker">Post-property contribution default</span>
-          <h3>Protecting the cohort after a member receives their property</h3>
-          <p>Post-keys default is a critical risk for later members. These answers explain the proposed protections against missed contributions after a member has received their property.</p>
-
-          <article>
-            <h4>9. What happens if a member receives their house early and then stops paying their monthly contributions?</h4>
+        <div class="faq-list">
+          <details>
+            <summary>What happens if a member receives their house early and then stops paying their monthly contributions? <span class="plus">+</span></summary>
             <p>Because post-keys default is the biggest risk to later members in any ROSCA, Thrifty ROSCA protects the cohort with <strong>four layers of defence</strong>:</p>
             <ul>
               <li><strong>Registered Legal Charge at HM Land Registry:</strong> Before cohort funds are released to complete any member's purchase, the SRA-regulated conveyancing solicitor registers a formal <strong>first legal charge</strong> (and title restriction) against the property at HM Land Registry securing the full unpaid balance through Month 100. The member owns the home in their sole name, but they cannot sell, remortgage, or transfer the property without clearing the cohort balance—and persistent default allows the security trustee to enforce the charge (including possession and sale of the property) to recover what is owed to the cohort.</li>
@@ -893,26 +881,24 @@ input[type="range"]::-moz-range-thumb{
               </li>
               <li><strong>Enforcement &amp; Recovery (Beyond Day 60):</strong> If the member fails to cure the arrears or agree to a binding restructuring plan after the notice period, the security trustee enforces the registered legal charge against the property to recover the unpaid cohort balance, returning every pound recovered directly to the cohort escrow pool.</li>
             </ul>
-          </article>
-
-          <article>
-            <h4>10. If an early member defaults after getting their keys, will my later slot be delayed?</h4>
+          </details>
+          <details>
+            <summary>If an early member defaults after getting their keys, will my later slot be delayed? <span class="plus">+</span></summary>
             <p>No—the cohort is designed so later slots do not bear the shock of an individual member's default:</p>
             <ul>
               <li><strong>Immediate Buffer Coverage:</strong> The cohort's ring-fenced <strong>Contingency Reserve</strong> covers temporary monthly shortfalls so scheduled monthly property acquisitions continue on time.</li>
               <li><strong>Property-Backed Recovery:</strong> Because every acquired home has 100% property equity backing the remaining contributions (for example, Slot 1 buys a £250,000 home after paying £50,000 deposit, leaving £250,000 of property value securing £335,000 of remaining payments—or in Tier 2, a £200,000 home securing £250,000 of remaining payments, with equity rising every single month they pay), the underlying house itself backs the obligation until Month 100.</li>
               <li><strong>Slot Reassignment Option:</strong> In genuine hardship cases before formal enforcement, the defaulting member can sell or assign their property and remaining obligation to a pre-verified buyer from the tier's standby waitlist so the cohort's monthly inflow continues uninterrupted.</li>
             </ul>
-          </article>
-
-          <article>
-            <h4>11. Can a member who has already received their house sell it or move before Month 100?</h4>
+          </details>
+          <details>
+            <summary>Can a member who has already received their house sell it or move before Month 100? <span class="plus">+</span></summary>
             <p>Yes, provided the cohort is made whole. Because a legal charge and restriction are registered on the HM Land Registry title until Month 100, the member can sell the property at any time if either:</p>
             <ul>
               <li>The sale proceeds pay off the remaining 0%-interest balance owed to the cohort escrow pool upon completion (at which point the HM Land Registry charge is discharged), <strong>or</strong></li>
               <li>A pre-verified replacement member approved for that salary band takes over the remaining monthly schedule under a formal deed of novation.</li>
             </ul>
-          </article>
+          </details>
         </div>
       </div>
       <div class="faq-list">
