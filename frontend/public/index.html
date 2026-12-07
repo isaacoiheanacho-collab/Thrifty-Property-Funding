@@ -103,7 +103,7 @@
           <a href="#tiers" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-thrifty-forest hover:bg-thrifty-mint transition">
             Explore Tiers
           </a>
-          <button onclick="openJoinModal('Tier 2: UK Median Family (£300k)')" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-thrifty-forest text-white hover:bg-thrifty-emerald shadow-sm transition">
+          <button onclick="document.getElementById('tiers').scrollIntoView({behavior:'smooth'})" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-thrifty-forest text-white hover:bg-thrifty-emerald shadow-sm transition">
             Join Free
           </button>
         </div>
@@ -126,7 +126,7 @@
         <a href="#faq" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-thrifty-mint">FAQ</a>
         <div class="pt-3 flex flex-col gap-2">
           <a href="#tiers" class="w-full text-center px-4 py-3 rounded-xl text-sm font-semibold border border-thrifty-forest text-thrifty-forest">Explore Tiers</a>
-          <button onclick="openJoinModal('Tier 2: UK Median Family (£300k)')" class="w-full px-4 py-3 rounded-xl text-sm font-semibold bg-thrifty-forest text-white">Join Thrifty Free</button>
+          <button onclick="document.getElementById('tiers').scrollIntoView({behavior:'smooth'})" class="w-full px-4 py-3 rounded-xl text-sm font-semibold bg-thrifty-forest text-white">Join Thrifty Free</button>
         </div>
       </div>
     </div>
@@ -155,7 +155,7 @@
 
         <!-- Dual CTAs -->
         <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button onclick="openJoinModal('Tier 2: UK Median Family (£300k)')" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold bg-thrifty-forest text-white hover:bg-thrifty-emerald shadow-lg shadow-thrifty-forest/20 transition flex items-center justify-center gap-2">
+          <button onclick="document.getElementById('tiers').scrollIntoView({behavior:'smooth'})" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold bg-thrifty-forest text-white hover:bg-thrifty-emerald shadow-lg shadow-thrifty-forest/20 transition flex items-center justify-center gap-2">
             <span>Join Thrifty Free</span>
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -250,9 +250,9 @@
               03
             </div>
             <span class="inline-block text-xs font-bold uppercase tracking-wider text-thrifty-gold mb-1">TVC Fairness Engine</span>
-            <h3 class="font-display font-bold text-xl text-slate-900">TVC Deposit &amp; Monthly Pool</h3>
+            <h3 class="font-display font-bold text-xl text-slate-900">13% Deposit &amp; Monthly Contributions</h3>
             <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-              Every cohort combines a 20% average upfront down payment with 80% funded across 100 monthly cycles. Early slots pay a TVC premium; late slots get a TVC discount while still renting.
+              Every cohort combines a 13% average upfront deposit with the remaining 87% divided across 100 monthly contributions. Early slots pay a TVC premium; late slots get a TVC discount while still renting.
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-slate-100 text-xs font-semibold text-thrifty-forest">
@@ -280,329 +280,26 @@
     </div>
   </section>
 
-  <!-- ==================== 5. PROPERTY CATEGORIES (3 EXPLICIT TIERS) ==================== -->
-  <section id="tiers" class="py-20 bg-white border-b border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-14">
-        <span class="text-xs font-bold uppercase tracking-widest text-thrifty-gold">Explicit Qualification Standards</span>
-        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
-          Choose Your Property Category Tier
-        </h2>
-        <p class="mt-4 text-base sm:text-lg text-slate-600">
-          Every 100-member cohort runs for 100 months with a 20% average upfront down payment and ±25% Time Value Contribution (TVC) weighting. Applicants must meet all tier requirements prior to cohort admission.
-        </p>
-      </div>
+  <!-- ==================== 5. PROPERTY CATEGORIES ==================== -->
+  <section id="tiers" class="py-20 bg-white border-b border-slate-200/70"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto text-center mb-14"><span class="text-xs font-bold uppercase tracking-widest text-thrifty-gold">Three Property Categories</span><h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Choose Your Property Category</h2><p class="mt-4 text-base sm:text-lg text-slate-600">Each category uses a 13% average deposit and the remaining 87% across 100 monthly contributions. Each card shows Slot 1, Slot 50 and Slot 100.</p></div>
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+  <div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7 sm:p-8"><span class="px-3 py-1 rounded-full bg-thrifty-mint text-thrifty-forest text-xs font-bold">TIER 1</span><h3 class="mt-4 font-display font-extrabold text-2xl text-slate-900">Starter / Regional</h3><div class="mt-2 font-display font-extrabold text-4xl text-thrifty-forest">£150,000</div><div class="mt-6 space-y-3 bg-white rounded-2xl p-4 border border-slate-200 text-sm"><div class="flex justify-between"><span>Average deposit · 13%</span><strong>£19,500</strong></div><div class="flex justify-between"><span>Average monthly</span><strong>£1,305</strong></div><div class="border-t pt-3"><div class="flex justify-between"><span>Slot 1</span><strong class="text-thrifty-forest">£30,000 + £2,008/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 50</span><strong>£19,606 + £1,312/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 100</span><strong class="text-thrifty-gold">£9,000 + £602/mo</strong></div></div></div><button onclick="selectTierAndCalc(150000)" class="mt-8 w-full py-3.5 rounded-xl font-bold text-sm bg-white text-thrifty-forest border-2 border-thrifty-forest">Explore Tier 1 slots</button></div>
+  <div class="rounded-3xl bg-white border-2 border-thrifty-forest p-7 sm:p-8 shadow-xl"><span class="px-3 py-1 rounded-full bg-thrifty-forest text-white text-xs font-bold">TIER 2</span><h3 class="mt-4 font-display font-extrabold text-2xl text-slate-900">Family</h3><div class="mt-2 font-display font-extrabold text-4xl text-thrifty-forest">£200,000</div><div class="mt-6 space-y-3 bg-thrifty-alabaster rounded-2xl p-4 border border-slate-200 text-sm"><div class="flex justify-between"><span>Average deposit · 13%</span><strong>£26,000</strong></div><div class="flex justify-between"><span>Average monthly</span><strong>£1,740</strong></div><div class="border-t pt-3"><div class="flex justify-between"><span>Slot 1</span><strong class="text-thrifty-forest">£40,000 + £2,677/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 50</span><strong>£26,141 + £1,749/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 100</span><strong class="text-thrifty-gold">£12,000 + £803/mo</strong></div></div></div><button onclick="selectTierAndCalc(200000)" class="mt-8 w-full py-3.5 rounded-xl font-bold text-sm bg-thrifty-forest text-white">Explore Tier 2 slots</button></div>
+  <div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7 sm:p-8"><span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">TIER 3</span><h3 class="mt-4 font-display font-extrabold text-2xl text-slate-900">Executive / Higher Value</h3><div class="mt-2 font-display font-extrabold text-4xl text-thrifty-forest">£250,000</div><div class="mt-6 space-y-3 bg-white rounded-2xl p-4 border border-slate-200 text-sm"><div class="flex justify-between"><span>Average deposit · 13%</span><strong>£32,500</strong></div><div class="flex justify-between"><span>Average monthly</span><strong>£2,175</strong></div><div class="border-t pt-3"><div class="flex justify-between"><span>Slot 1</span><strong class="text-thrifty-forest">£50,000 + £3,346/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 50</span><strong>£32,677 + £2,187/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 100</span><strong class="text-thrifty-gold">£15,000 + £1,004/mo</strong></div></div></div><button onclick="selectTierAndCalc(250000)" class="mt-8 w-full py-3.5 rounded-xl font-bold text-sm bg-white text-thrifty-forest border-2 border-thrifty-forest">Explore Tier 3 slots</button></div></div>
+  <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8"><div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7"><h3 class="font-display font-bold text-xl text-slate-900">How slots are chosen</h3><p class="mt-3 text-sm text-slate-600">Eligibility is based on verified net take-home income, available deposit, existing rent and other regular financial commitments—not gross salary alone.</p><div class="mt-5 space-y-3 text-sm"><div><strong class="text-thrifty-forest">Early band · Slots 1–30</strong><p class="text-slate-600">Higher deposit and monthly contribution; earlier property position.</p></div><div><strong class="text-thrifty-forest">Middle band · Slots 31–70</strong><p class="text-slate-600">Mid-range deposit and contribution; mid-cycle position.</p></div><div><strong class="text-thrifty-forest">Entry / rent-squeezed band · Slots 71–100</strong><p class="text-slate-600">Lower deposit and contribution; later position while rent may continue.</p></div></div></div><div class="rounded-3xl bg-white border border-slate-200 p-7"><h3 class="font-display font-bold text-xl text-slate-900">Salary threshold &amp; first-come, first-served</h3><ol class="mt-4 space-y-3 text-sm text-slate-600 list-decimal pl-5"><li>Submit evidence of net income, rent, regular commitments and available deposit.</li><li>Affordability assessment determines the eligible slot band. Gross salary alone does not determine eligibility.</li><li>Within the approved band, FCFS priority is based on completed verification and deposit commitment—not merely account creation.</li><li>Members choose from positions available in their approved band. An enquiry does not reserve a slot.</li><li>Affordability may be reviewed if income, rent or commitments materially change.</li></ol><p class="mt-5 text-xs text-slate-500">Exact numerical income and rent-ratio cut-offs must be formally set in cohort rules before enrolment; no universal salary figure is invented here.</p></div></div>
+  </div></section>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- TIER 1 -->
-        <div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7 sm:p-8 flex flex-col justify-between hover:border-thrifty-forest/40 transition">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-thrifty-mint text-thrifty-forest text-xs font-bold uppercase tracking-wider">Tier 1</span>
-              <span class="text-xs font-semibold text-slate-500">100 Members • 100 Months</span>
-            </div>
-            <h3 class="mt-4 font-display font-extrabold text-2xl text-slate-900">Starter / Regional</h3>
-            <div class="mt-2 flex items-baseline gap-2">
-              <span class="font-display font-extrabold text-4xl text-thrifty-forest">£200,000</span>
-              <span class="text-sm text-slate-500 font-medium">Target Pool</span>
-            </div>
-
-            <!-- Financial Breakdown -->
-            <div class="mt-6 space-y-3 bg-white rounded-2xl p-4 border border-slate-200/80 text-sm">
-              <div class="flex justify-between">
-                <span class="text-slate-500">Avg 20% Deposit:</span>
-                <span class="font-bold text-slate-900">£40,000</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-500">Avg Monthly (80% ÷ 100):</span>
-                <span class="font-bold text-slate-900">£1,600 / mo</span>
-              </div>
-              <div class="border-t border-slate-100 pt-2.5 flex justify-between">
-                <span class="text-slate-600 font-medium">Slot #1 (+25% TVC):</span>
-                <span class="font-bold text-thrifty-forest">£50k dep + £2,000/mo</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-600 font-medium">Slot #100 (-25% TVC):</span>
-                <span class="font-bold text-thrifty-gold">£30k dep + £1,200/mo</span>
-              </div>
-            </div>
-
-            <!-- Entry Requirements -->
-            <div class="mt-6">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Mandatory Entry Requirements</h4>
-              <ul class="space-y-2.5 text-sm text-slate-700">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-thrifty-forest font-bold mt-0.5">✓</span>
-                  <span>Net household income of <strong>£3,800+ / month</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-thrifty-forest font-bold mt-0.5">✓</span>
-                  <span>Verified liquid deposit (£30k–£50k by slot)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-thrifty-forest font-bold mt-0.5">✓</span>
-                  <span>Clean UK credit check &amp; full KYC/AML clearance</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="mt-8 pt-4">
-            <button onclick="selectTierAndCalc(200000, 'Tier 1: Starter / Regional (£200k)')" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm bg-white text-thrifty-forest border-2 border-thrifty-forest hover:bg-thrifty-forest hover:text-white transition">
-              Apply for Tier 1 Cohort
-            </button>
-          </div>
-        </div>
-
-        <!-- TIER 2 (POPULAR) -->
-        <div class="rounded-3xl bg-white border-2 border-thrifty-forest p-7 sm:p-8 shadow-xl shadow-thrifty-forest/10 flex flex-col justify-between relative">
-          <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-thrifty-amber text-white text-xs font-bold uppercase tracking-wider shadow-sm">
-            Most Popular UK Tier
-          </div>
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-thrifty-forest text-white text-xs font-bold uppercase tracking-wider">Tier 2</span>
-              <span class="text-xs font-semibold text-slate-500">100 Members • 100 Months</span>
-            </div>
-            <h3 class="mt-4 font-display font-extrabold text-2xl text-slate-900">UK Median Family</h3>
-            <div class="mt-2 flex items-baseline gap-2">
-              <span class="font-display font-extrabold text-4xl text-thrifty-forest">£300,000</span>
-              <span class="text-sm text-slate-500 font-medium">Target Pool</span>
-            </div>
-
-            <!-- Financial Breakdown -->
-            <div class="mt-6 space-y-3 bg-thrifty-alabaster rounded-2xl p-4 border border-slate-200/80 text-sm">
-              <div class="flex justify-between">
-                <span class="text-slate-500">Avg 20% Deposit:</span>
-                <span class="font-bold text-slate-900">£60,000</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-500">Avg Monthly (80% ÷ 100):</span>
-                <span class="font-bold text-slate-900">£2,400 / mo</span>
-              </div>
-              <div class="border-t border-slate-200 pt-2.5 flex justify-between">
-                <span class="text-slate-600 font-medium">Slot #1 (+25% TVC):</span>
-                <span class="font-bold text-thrifty-forest">£75k dep + £3,000/mo</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-600 font-medium">Slot #100 (-25% TVC):</span>
-                <span class="font-bold text-thrifty-gold">£45k dep + £1,800/mo</span>
-              </div>
-            </div>
-
-            <!-- Entry Requirements -->
-            <div class="mt-6">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Mandatory Entry Requirements</h4>
-              <ul class="space-y-2.5 text-sm text-slate-700">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-thrifty-forest font-bold mt-0.5">✓</span>
-                  <span>Net household income of <strong>£5,500+ / month</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-thrifty-forest font-bold mt-0.5">✓</span>
-                  <span>Verified liquid deposit (£45k–£75k by slot)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-thrifty-forest font-bold mt-0.5">✓</span>
-                  <span>Verified <strong>6-month emergency cash buffer</strong></span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="mt-8 pt-4">
-            <button onclick="selectTierAndCalc(300000, 'Tier 2: UK Median Family (£300k)')" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm bg-thrifty-forest text-white hover:bg-thrifty-emerald shadow-md transition">
-              Apply for Tier 2 Cohort
-            </button>
-          </div>
-        </div>
-
-        <!-- TIER 3 -->
-        <div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7 sm:p-8 flex flex-col justify-between hover:border-thrifty-forest/40 transition">
-          <div>
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wider">Tier 3</span>
-              <span class="text-xs font-semibold text-slate-500">100 Members • 100 Months</span>
-            </div>
-            <h3 class="mt-4 font-display font-extrabold text-2xl text-slate-900">London / Executive</h3>
-            <div class="mt-2 flex items-baseline gap-2">
-              <span class="font-display font-extrabold text-4xl text-thrifty-forest">£450,000</span>
-              <span class="text-sm text-slate-500 font-medium">Target Pool</span>
-            </div>
-
-            <!-- Financial Breakdown -->
-            <div class="mt-6 space-y-3 bg-white rounded-2xl p-4 border border-slate-200/80 text-sm">
-              <div class="flex justify-between">
-                <span class="text-slate-500">Avg 20% Deposit:</span>
-                <span class="font-bold text-slate-900">£90,000</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-500">Avg Monthly (80% ÷ 100):</span>
-                <span class="font-bold text-slate-900">£3,600 / mo</span>
-              </div>
-              <div class="border-t border-slate-100 pt-2.5 flex justify-between">
-                <span class="text-slate-600 font-medium">Slot #1 (+25% TVC):</span>
-                <span class="font-bold text-thrifty-forest">£112.5k dep + £4,500/mo</span>
-              </div>
-              <div class="flex justify-between">
-                <span class="text-slate-600 font-medium">Slot #100 (-25% TVC):</span>
-                <span class="font-bold text-thrifty-gold">£67.5k dep + £2,700/mo</span>
-              </div>
-            </div>
-
-            <!-- Entry Requirements -->
-            <div class="mt-6">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Mandatory Entry Requirements</h4>
-              <ul class="space-y-2.5 text-sm text-slate-700">
-                <li class="flex items-start gap-2.5">
-                  <span class="text-thrifty-forest font-bold mt-0.5">✓</span>
-                  <span>Net household income of <strong>£8,000+ / month</strong></span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-thrifty-forest font-bold mt-0.5">✓</span>
-                  <span>Verified liquid deposit (£67.5k–£112.5k by slot)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <span class="text-thrifty-forest font-bold mt-0.5">✓</span>
-                  <span>Prior Thrifty track record or enhanced asset audit</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="mt-8 pt-4">
-            <button onclick="selectTierAndCalc(450000, 'Tier 3: London / Executive (£450k)')" class="w-full py-3.5 px-5 rounded-xl font-bold text-sm bg-white text-thrifty-forest border-2 border-thrifty-forest hover:bg-thrifty-forest hover:text-white transition">
-              Apply for Tier 3 Cohort
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 6. INTERACTIVE TVC & SLOT AFFORDABILITY CALCULATOR ==================== -->
-  <section id="calculator" class="py-20 bg-thrifty-mint/45 border-b border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center mb-12">
-        <span class="text-xs font-bold uppercase tracking-widest text-thrifty-forest">Interactive TVC Modelling</span>
-        <h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
-          Calculate Your Slot &amp; TVC Advantage
-        </h2>
-        <p class="mt-3 text-base sm:text-lg text-slate-600">
-          See how Time Value Contribution (TVC) balances early home access against waiting-slot rent relief across all 100 cohort seats.
-        </p>
-      </div>
-
-      <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <!-- Controls Panel (Left 6 cols) -->
-          <div class="lg:col-span-6 p-7 sm:p-9 border-b lg:border-b-0 lg:border-r border-slate-200 space-y-7">
-            <!-- Category Selector -->
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">
-                1. Select Property Category
-              </label>
-              <div class="grid grid-cols-3 gap-2.5" id="tier-buttons">
-                <button type="button" data-price="200000" class="tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700 hover:border-thrifty-forest transition text-center">
-                  Tier 1<br /><span class="text-xs font-semibold opacity-80">£200,000</span>
-                </button>
-                <button type="button" data-price="300000" class="tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition text-center">
-                  Tier 2<br /><span class="text-xs font-semibold opacity-80">£300,000</span>
-                </button>
-                <button type="button" data-price="450000" class="tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700 hover:border-thrifty-forest transition text-center">
-                  Tier 3<br /><span class="text-xs font-semibold opacity-80">£450,000</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Individual slot calculator: illustrative only, no availability lookup -->
-            <div>
-              <div class="flex items-center justify-between mb-2 gap-3">
-                <label for="slot-slider" class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  2. Select your preferred slot (1–100)
-                </label>
-                <span id="slot-badge" class="px-3 py-1 rounded-full bg-thrifty-forest text-white text-xs font-bold whitespace-nowrap">Slot #50</span>
-              </div>
-              <input id="slot-slider" type="range" min="1" max="100" step="1" value="50" class="w-full" aria-label="Select cohort slot from 1 to 100" />
-              <div class="flex justify-between text-xs text-slate-500 font-medium mt-2">
-                <span>Slot 1 · Earliest</span>
-                <span>Slot 100 · Latest</span>
-              </div>
-              <p id="slot-persona-note" class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200/70">Illustrative calculation only. This does not check or reserve slot availability.</p>
-            </div>
-
-            <!-- TVC Spread Selector -->
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <label class="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  3. Cohort TVC Spread
-                </label>
-                <span id="spread-label" class="text-xs font-bold text-thrifty-gold">±25% Standard TVC</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2.5" id="spread-buttons">
-                <button type="button" data-spread="15" class="spread-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 text-slate-700 hover:border-thrifty-forest transition">
-                  ±15% Light
-                </button>
-                <button type="button" data-spread="25" class="spread-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition">
-                  ±25% Standard
-                </button>
-                <button type="button" data-spread="35" class="spread-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 text-slate-700 hover:border-thrifty-forest transition">
-                  ±35% High Relief
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Output Panel (Right 6 cols) -->
-          <div class="lg:col-span-6 p-7 sm:p-9 bg-thrifty-forest text-white flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between border-b border-white/15 pb-4">
-                <div>
-                  <span class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Your Personalised Schedule</span>
-                  <h3 id="calc-tier-heading" class="font-display font-bold text-xl text-white mt-0.5">Tier 2: £300,000 Property Pool</h3>
-                </div>
-                <span id="calc-tvc-factor" class="px-3 py-1 rounded-lg bg-white/10 text-amber-300 text-xs font-bold">
-                  1.00× TVC Weight
-                </span>
-              </div>
-
-              <!-- Key Metrics Grid -->
-              <div class="mt-6 grid grid-cols-2 gap-4">
-                <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
-                  <div class="text-xs text-emerald-200 font-medium">Upfront TVC Deposit</div>
-                  <div id="out-deposit" class="mt-1 font-display font-extrabold text-2xl sm:text-3xl text-white">£60,000</div>
-                  <div class="text-[11px] text-emerald-200/80 mt-0.5">20% base × slot TVC</div>
-                </div>
-                <div class="bg-white/10 rounded-2xl p-4 border border-white/10">
-                  <div class="text-xs text-emerald-200 font-medium">Monthly Contribution</div>
-                  <div id="out-monthly" class="mt-1 font-display font-extrabold text-2xl sm:text-3xl text-amber-300">£2,400</div>
-                  <div class="text-[11px] text-emerald-200/80 mt-0.5">For 100 months (0% APR)</div>
-                </div>
-              </div>
-
-              <!-- Selected slot summary -->
-              <div class="mt-6 space-y-3 text-sm border-t border-white/15 pt-5">
-                <div class="flex justify-between gap-4">
-                  <span class="text-emerald-100">Selected cohort position:</span>
-                  <span id="out-slot-position" class="font-bold text-white">Slot #50 · Month 50</span>
-                </div>
-                <p class="text-xs text-emerald-100/80">Your deposit and monthly contribution are calculated for this category and slot. Property purchase costs, taxes and any separately disclosed programme fees are not included.</p>
-              </div>
-            </div>
-
-            <div class="mt-7 pt-4">
-              <button id="calc-apply-btn" onclick="openJoinModalFromCalc()" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm bg-thrifty-amber text-white hover:bg-amber-600 shadow-lg transition flex items-center justify-center gap-2">
-                <span>Reserve Priority Review for This Slot</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ==================== 6. INTERACTIVE 100-SLOT EXPLORER ==================== -->
+  <section id="calculator" class="py-20 bg-thrifty-mint/45 border-b border-slate-200/70"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-3xl mx-auto text-center mb-12"><span class="text-xs font-bold uppercase tracking-widest text-thrifty-forest">Interactive Payment Explorer</span><h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Explore All 100 Slots</h2><p class="mt-3 text-base sm:text-lg text-slate-600">Choose a category and slot number. Your deposit and monthly contribution update instantly. No availability check or registration is performed.</p></div>
+  <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden"><div class="grid grid-cols-1 lg:grid-cols-12">
+  <div class="lg:col-span-6 p-7 sm:p-9 border-b lg:border-b-0 lg:border-r border-slate-200 space-y-7"><div><label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">1. Property category</label><div class="grid grid-cols-3 gap-2.5"><button type="button" data-price="150000" class="tier-btn py-3 px-2 rounded-xl text-sm font-bold border-2 border-slate-200">Tier 1<br><span class="text-xs">£150,000</span></button><button type="button" data-price="200000" class="tier-btn py-3 px-2 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest">Tier 2<br><span class="text-xs">£200,000</span></button><button type="button" data-price="250000" class="tier-btn py-3 px-2 rounded-xl text-sm font-bold border-2 border-slate-200">Tier 3<br><span class="text-xs">£250,000</span></button></div></div>
+  <div><div class="flex items-center justify-between mb-2"><label for="slot-slider" class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Select slot (1–100)</label><span id="slot-badge" class="px-3 py-1 rounded-full bg-thrifty-forest text-white text-xs font-bold">Slot #50</span></div><input id="slot-slider" type="range" min="1" max="100" step="1" value="50" class="w-full"><div class="flex justify-between text-xs text-slate-500 mt-2"><span>Slot 1 · Earliest</span><span>Slot 100 · Latest</span></div><p id="slot-persona-note" class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">Illustrative calculation only. It does not check or reserve slot availability.</p></div>
+  <div class="rounded-2xl bg-thrifty-alabaster border border-slate-200 p-4"><div class="text-xs font-bold uppercase tracking-wider text-slate-500">The calculation</div><p class="mt-2 text-sm text-slate-700">Average deposit = 13% of property value. The remaining 87% is divided over 100 months. The slot adjustment moves in a straight line from +53.85% at Slot 1 to −53.85% at Slot 100 and applies equally to both amounts.</p></div></div>
+  <div class="lg:col-span-6 p-7 sm:p-9 bg-thrifty-forest text-white flex flex-col justify-between"><div><div class="flex items-center justify-between border-b border-white/15 pb-4"><div><span class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Your indicative schedule</span><h3 id="calc-tier-heading" class="font-display font-bold text-xl mt-1">Tier 2 · £200,000</h3></div><span id="calc-tvc-factor" class="px-3 py-1 rounded-lg bg-white/10 text-amber-300 text-xs font-bold">1.0000×</span></div><div class="mt-6 grid grid-cols-2 gap-4"><div class="bg-white/10 rounded-2xl p-4"><div class="text-xs text-emerald-200">Upfront deposit</div><div id="out-deposit" class="mt-1 font-display font-extrabold text-2xl">£26,000</div><div class="text-[11px] text-emerald-200/80 mt-1">13% base × slot factor</div></div><div class="bg-white/10 rounded-2xl p-4"><div class="text-xs text-emerald-200">Monthly contribution</div><div id="out-monthly" class="mt-1 font-display font-extrabold text-2xl text-amber-300">£1,740</div><div class="text-[11px] text-emerald-200/80 mt-1">100 monthly payments</div></div></div><div class="mt-6 space-y-3 text-sm border-t border-white/15 pt-5"><div class="flex justify-between"><span class="text-emerald-100">Selected position</span><strong id="out-slot-position">Slot #50 · Month 50</strong></div><div class="flex justify-between"><span class="text-emerald-100">TVC adjustment</span><strong id="out-tvc-percent">+0.54%</strong></div><div class="flex justify-between"><span class="text-emerald-100">Total over 100 months</span><strong id="out-total">£200,000</strong></div><p class="text-xs text-emerald-100/80">Rounded to nearest pound. Excludes legal, tax, conveyancing, valuation and other property transaction costs.</p></div></div><div class="mt-7"><a href="#slot-schedule" class="block text-center w-full py-3.5 rounded-xl font-bold text-sm bg-thrifty-amber text-white">View full 100-slot schedule</a></div></div></div></div>
+  <div id="slot-schedule" class="max-w-5xl mx-auto mt-10 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden"><div class="p-6 sm:p-8 border-b"><h3 class="font-display font-bold text-2xl text-slate-900">Complete 100-slot schedule</h3><p class="mt-2 text-sm text-slate-600">Every slot's deposit, monthly contribution and total for the selected category.</p></div><div class="overflow-x-auto max-h-[620px] overflow-y-auto"><table class="w-full text-sm text-left"><thead class="sticky top-0 bg-thrifty-alabaster text-slate-600"><tr><th class="px-5 py-3">Slot</th><th class="px-5 py-3">TVC</th><th class="px-5 py-3">Deposit</th><th class="px-5 py-3">Monthly</th><th class="px-5 py-3">100-month total</th></tr></thead><tbody id="slot-schedule-body" class="divide-y divide-slate-100"></tbody></table></div></div>
+  </div></section>
 
   <!-- ==================== 7. THREE-LAYER SECURITY & ANTI-DEFAULT ARCHITECTURE ==================== -->
   <section id="security" class="py-20 bg-white border-b border-slate-200/70">
@@ -642,7 +339,7 @@
           <span class="text-xs font-bold uppercase tracking-wider text-thrifty-gold">Layer 02</span>
           <h3 class="mt-1 font-display font-bold text-xl text-slate-900">HM Land Registry First Legal Charge</h3>
           <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-            Upon property completion, <strong>Thrifty Security Trustee Ltd</strong> registers a First Legal Charge and title restriction at HM Land Registry for the member's remaining obligation—preventing unauthorized sale or remortgaging until Month 100 clears.
+            Upon property completion, <strong>the appointed security trustee, if and when formally established</strong> registers a First Legal Charge and title restriction at HM Land Registry for the member's remaining obligation—preventing unauthorized sale or remortgaging until Month 100 clears.
           </p>
         </div>
 
@@ -703,7 +400,7 @@
             <span class="faq-icon text-thrifty-forest text-xl font-bold transition-transform">+</span>
           </button>
           <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-            First, every early collector has already paid 20%–25% of the property value upfront before receiving pool funds. Second, purchase funds are only released to their solicitor upon simultaneous registration of a <strong>First Legal Charge at HM Land Registry</strong> in favour of Thrifty Security Trustee Ltd. Under the Cohort Agreement, post-payout default triggers balance acceleration, recovery against the property security, and assignment of the slot to a vetted replacement member.
+            First, every early collector has already paid 20%–25% of the property value upfront before receiving pool funds. Second, purchase funds are only released to their solicitor upon simultaneous registration of a <strong>First Legal Charge at HM Land Registry</strong> in favour of the appointed security trustee, if and when formally established. Under the Cohort Agreement, post-payout default triggers balance acceleration, recovery against the property security, and assignment of the slot to a vetted replacement member.
           </div>
         </div>
 
@@ -742,7 +439,7 @@
         Join the Thrift Association free today. Complete your profile, verify your target tier eligibility, and reserve your place in our next 100-member UK cohort.
       </p>
       <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <button onclick="openJoinModal('Tier 2: UK Median Family (£300k)')" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base bg-thrifty-amber text-white hover:bg-amber-600 shadow-lg transition">
+        <button onclick="document.getElementById('tiers').scrollIntoView({behavior:'smooth'})" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base bg-thrifty-amber text-white hover:bg-amber-600 shadow-lg transition">
           Create Free Member Account
         </button>
         <a href="#calculator" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base bg-white/10 text-white border border-white/20 hover:bg-white/20 transition">
@@ -766,7 +463,7 @@
             <span class="font-display font-extrabold text-xl">Thrifty</span>
           </div>
           <p class="mt-4 text-sm text-slate-400 max-w-md leading-relaxed">
-            Operated by <strong>Thrifty Technologies Ltd</strong> (England &amp; Wales). Collateral security administered by <strong>Thrifty Security Trustee Ltd</strong> via HM Land Registry First Legal Charges.
+            Operated by <strong>Thrifty Technologies Ltd</strong> (England &amp; Wales). Collateral security administered by <strong>the appointed security trustee, if and when formally established</strong> subject to final legal structuring and registration.
           </p>
         </div>
 
@@ -775,7 +472,7 @@
           <ul class="space-y-2.5 text-sm">
             <li><a href="#how-it-works" class="hover:text-white transition">How 100-Month Cohorts Work</a></li>
             <li><a href="#tiers" class="hover:text-white transition">Property Category Tiers</a></li>
-            <li><a href="#calculator" class="hover:text-white transition">TVC Affordability Calculator</a></li>
+            <li><a href="#calculator" class="hover:text-white transition">100-Slot Payment Explorer</a></li>
             <li><a href="#security" class="hover:text-white transition">Legal Charge &amp; Escrow</a></li>
           </ul>
         </div>
@@ -783,7 +480,7 @@
         <div>
           <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Important Notice</h4>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Thrifty facilitates 0%-interest peer-to-peer property fundraising cohorts and does not provide regulated mortgage advice or deposit-taking banking services. Client funds are handled exclusively via FCA-authorized third-party escrow providers.
+            Thrifty facilitates 0%-interest peer-to-peer property fundraising cohorts and does not provide regulated mortgage advice or deposit-taking banking services. Any client-money or escrow arrangements must be confirmed with appropriately authorised providers before launch.
           </p>
         </div>
       </div>
@@ -799,262 +496,19 @@
     </div>
   </footer>
 
-  <!-- ==================== INTERACTIVE "JOIN FREE" MODAL ==================== -->
-  <div id="join-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-[fadeIn_0.2s_ease-out]">
-      <button onclick="closeJoinModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-
-      <div id="modal-form-view">
-        <span class="inline-block px-3 py-1 rounded-full bg-thrifty-mint text-thrifty-forest text-xs font-bold uppercase tracking-wider">
-          Free General Membership
-        </span>
-        <h3 class="mt-3 font-display font-extrabold text-2xl text-slate-900">
-          Join the Thrift Association Free
-        </h3>
-        <p class="mt-1.5 text-sm text-slate-600">
-          Create your free member profile and check your eligibility for a 100-month property cohort. No payment required today.
-        </p>
-
-        <form id="join-form" onsubmit="handleJoinSubmit(event)" class="mt-6 space-y-4">
-          <input type="hidden" id="modal-slot-number" name="slotNumber" value="50" />
-          <div class="rounded-xl bg-thrifty-mint/70 border border-thrifty-forest/15 p-3 text-sm">
-            <div class="font-bold text-thrifty-forest" id="modal-slot-summary">Selected cohort slot: #50</div>
-            <div class="text-xs text-slate-600 mt-1" id="modal-deposit-threshold">Required deposit will be calculated for your selected slot.</div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Full Legal Name</label>
-            <input id="applicant-name" name="fullName" type="text" autocomplete="name" required maxlength="120" placeholder="e.g. Sarah Jenkins" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">UK Email Address</label>
-            <input id="applicant-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="sarah@example.co.uk" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Preferred Property Category</label>
-            <select id="modal-tier-select" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-thrifty-forest">
-              <option value="Tier 1: Starter / Regional (£200k)">Tier 1: Starter / Regional (£200k Pool • £3,800+/mo income)</option>
-              <option value="Tier 2: UK Median Family (£300k)" selected>Tier 2: UK Median Family (£300k Pool • £5,500+/mo income)</option>
-              <option value="Tier 3: London / Executive (£450k)">Tier 3: London / Executive (£450k Pool • £8,000+/mo income)</option>
-            </select>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Available Deposit (£)</label>
-              <input id="modal-deposit-input" name="availableDeposit" type="number" min="0" step="100" value="60000" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Net Monthly Income (£)</label>
-              <input id="modal-income-input" name="netMonthlyIncome" type="number" min="0" step="100" value="5800" required class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-thrifty-forest" />
-            </div>
-          </div>
-
-          <p id="join-error" class="hidden text-sm text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-3" role="alert"></p>
-          <button id="join-submit" type="submit" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm bg-thrifty-forest text-white hover:bg-thrifty-emerald shadow-md transition mt-2">
-            Submit Free Registration &amp; Slot Request
-          </button>
-        </form>
-      </div>
-
-      <!-- Confirmation View -->
-      <div id="modal-success-view" class="hidden text-center py-4">
-        <div class="w-16 h-16 rounded-full bg-thrifty-mint text-thrifty-forest flex items-center justify-center mx-auto mb-4">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <h3 class="font-display font-extrabold text-2xl text-slate-900">Registration received</h3>
-        <p id="modal-eligibility-msg" class="mt-3 text-sm text-slate-600 leading-relaxed bg-thrifty-alabaster p-4 rounded-2xl border border-slate-200"></p>
-        <button onclick="closeJoinModal()" class="mt-6 w-full py-3.5 px-6 rounded-xl font-bold text-sm bg-thrifty-forest text-white hover:bg-thrifty-emerald transition">
-          Return to Thrifty Overview
-        </button>
-      </div>
-    </div>
-  </div>
+  <!-- Calculator is standalone: no slot booking, availability lookup or registration submission. -->
 
   <script src="./assets/js/runtime-config.js"></script>
-  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
   <script>
-    // Individual property acquisition calculator. It performs no slot-availability or registration API calls.
-    let selectedPrice = 300000;
-    let selectedSlot = 50;
-    let selectedSpread = 25;
-
-    const formatGBP = (value) => new Intl.NumberFormat('en-GB', {
-      style: 'currency', currency: 'GBP', maximumFractionDigits: 0
-    }).format(Math.round(value));
-    const categoryLabel = (price) => price === 200000 ? 'Tier 1: Starter / Regional (£200k)' :
-      price === 300000 ? 'Tier 2: UK Median Family (£300k)' : 'Tier 3: London / Executive (£450k)';
-    const tvcMultiplier = (slot, spread) => 1 + (1 - (2 * (slot - 1)) / 99) * (spread / 100);
-    const requiredDeposit = (price, slot, spread) => price * .20 * tvcMultiplier(slot, spread);
-    const requiredMonthly = (price, slot, spread) => (price * .80 / 100) * tvcMultiplier(slot, spread);
-
-    function updateCalculator() {
-      const factor = tvcMultiplier(selectedSlot, selectedSpread);
-      const deposit = requiredDeposit(selectedPrice, selectedSlot, selectedSpread);
-      const monthly = requiredMonthly(selectedPrice, selectedSlot, selectedSpread);
-      const tierName = selectedPrice === 200000 ? 'Tier 1' : selectedPrice === 300000 ? 'Tier 2' : 'Tier 3';
-      document.getElementById('calc-tier-heading').textContent = tierName + ': ' + formatGBP(selectedPrice) + ' Property Pool';
-      document.getElementById('slot-badge').textContent = 'Slot #' + selectedSlot;
-      document.getElementById('calc-tvc-factor').textContent = factor.toFixed(2) + '× TVC Weight';
-      document.getElementById('out-deposit').textContent = formatGBP(deposit);
-      document.getElementById('out-monthly').textContent = formatGBP(monthly);
-      const position = document.getElementById('out-slot-position');
-      if (position) position.textContent = 'Slot #' + selectedSlot;
-      document.getElementById('slot-persona-note').textContent =
-        'Illustrative TVC calculation for slot #' + selectedSlot + '. This does not check or reserve slot availability.';
-    }
-
-    document.querySelectorAll('.tier-btn').forEach(button => {
-      button.addEventListener('click', () => {
-        selectedPrice = Number(button.dataset.price);
-        document.querySelectorAll('.tier-btn').forEach(item => {
-          const active = item === button;
-          item.className = active
-            ? 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition text-center'
-            : 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700 hover:border-thrifty-forest transition text-center';
-        });
-        updateCalculator();
-      });
-    });
-
-    document.getElementById('slot-slider').addEventListener('input', event => {
-      selectedSlot = Number(event.target.value);
-      updateCalculator();
-    });
-
-    document.querySelectorAll('.spread-btn').forEach(button => {
-      button.addEventListener('click', () => {
-        selectedSpread = Number(button.dataset.spread);
-        document.getElementById('spread-label').textContent = '±' + selectedSpread + '% TVC Spread';
-        document.querySelectorAll('.spread-btn').forEach(item => {
-          item.className = item === button
-            ? 'spread-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition'
-            : 'spread-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-200 text-slate-700 hover:border-thrifty-forest transition';
-        });
-        updateCalculator();
-      });
-    });
-
-    function selectTierAndCalc(price, tierLabel) {
-      selectedPrice = price;
-      document.querySelectorAll('.tier-btn').forEach(button => {
-        const active = Number(button.dataset.price) === price;
-        button.className = active
-          ? 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest transition text-center'
-          : 'tier-btn py-3 px-3 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700 hover:border-thrifty-forest transition text-center';
-      });
-      updateCalculator();
-      if (typeof openJoinModal === 'function') openJoinModal(tierLabel);
-    }
-
-    document.querySelectorAll('.faq-toggle').forEach(button => {
-      button.addEventListener('click', () => {
-        const content = button.nextElementSibling;
-        const isOpen = !content.classList.contains('hidden');
-        document.querySelectorAll('.faq-content').forEach(item => item.classList.add('hidden'));
-        document.querySelectorAll('.faq-icon').forEach(icon => { icon.textContent = '+'; });
-        if (!isOpen) {
-          content.classList.remove('hidden');
-          button.querySelector('.faq-icon').textContent = '×';
-        }
-      });
-    });
-
-    const joinModal = document.getElementById('join-modal');
-    const modalFormView = document.getElementById('modal-form-view');
-    const modalSuccessView = document.getElementById('modal-success-view');
-    const joinError = document.getElementById('join-error');
-
-    function openJoinModal(defaultTier) {
-      modalFormView.classList.remove('hidden');
-      modalSuccessView.classList.add('hidden');
-      if (defaultTier) {
-        const option = Array.from(document.getElementById('modal-tier-select').options).find(item => item.value === defaultTier);
-        if (option) document.getElementById('modal-tier-select').value = defaultTier;
-      }
-      if (joinError) { joinError.classList.add('hidden'); joinError.textContent = ''; }
-      joinModal.classList.remove('hidden');
-      joinModal.classList.add('flex');
-    }
-
-    function openJoinModalFromCalc() {
-      openJoinModal(categoryLabel(selectedPrice));
-    }
-
-    function closeJoinModal() {
-      joinModal.classList.add('hidden');
-      joinModal.classList.remove('flex');
-    }
-
-    async function handleJoinSubmit(event) {
-      event.preventDefault();
-      const submit = document.getElementById('join-submit');
-      const tierValue = document.getElementById('modal-tier-select').value;
-      const price = tierValue.includes('Tier 1') ? 200000 : tierValue.includes('Tier 3') ? 450000 : 300000;
-      const deposit = Number(document.getElementById('modal-deposit-input').value);
-      const income = Number(document.getElementById('modal-income-input').value);
-      const minIncome = price === 200000 ? 3800 : price === 300000 ? 5500 : 8000;
-      if (deposit < price * .2 || income < minIncome) {
-        joinError.textContent = 'The figures entered do not meet the indicative entry requirements for this category. Base deposit: ' + formatGBP(price * .2) + '; minimum net monthly household income: ' + formatGBP(minIncome) + '.';
-        joinError.classList.remove('hidden');
-        return;
-      }
-      submit.disabled = true;
-      submit.textContent = 'Submitting registration…';
-      joinError.classList.add('hidden');
-      try {
-        const response = await fetch((window.THRIFTY_API_BASE_URL || '').replace(/\\/$/, '') + '/api/registrations', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            fullName: document.getElementById('applicant-name').value.trim(),
-            email: document.getElementById('applicant-email').value.trim(),
-            category: price === 200000 ? 'tier1' : price === 300000 ? 'tier2' : 'tier3',
-            slotNumber: 50,
-            availableDeposit: deposit,
-            netMonthlyIncome: income,
-            tvcSpreadPercent: 25
-          })
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(data.error || 'Registration could not be submitted. Please try again.');
-        document.getElementById('modal-eligibility-msg').textContent =
-          'Your free registration request has been received for ' + categoryLabel(price) +
-          '. This is pending review, not confirmed membership. Reference: ' + data.reference + '.';
-        modalFormView.classList.add('hidden');
-        modalSuccessView.classList.remove('hidden');
-      } catch (error) {
-        joinError.textContent = error.message || 'The registration service is unavailable. No registration was recorded.';
-        joinError.classList.remove('hidden');
-      } finally {
-        submit.disabled = false;
-        submit.textContent = 'Submit Free Registration';
-      }
-    }
-
-    joinModal.addEventListener('click', event => {
-      if (event.target === joinModal) closeJoinModal();
-    });
-
-    document.getElementById('modal-tier-select').addEventListener('change', event => {
-      const value = event.target.value;
-      selectedPrice = value.includes('Tier 1') ? 200000 : value.includes('Tier 3') ? 450000 : 300000;
-      updateCalculator();
-    });
-
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    }
-
-    updateCalculator();
+    const tiers=[150000,200000,250000];let selectedPrice=200000,selectedSlot=50;
+    const money=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(Math.round(v));
+    const figures=(price,slot)=>{const factor=1+(7/13)*(1-2*(slot-1)/99);const deposit=price*.13*factor;const monthly=price*.87/100*factor;return {factor,deposit,monthly,tvc:(factor-1)*100,total:deposit+monthly*100};};
+    function renderSchedule(){const body=document.getElementById('slot-schedule-body');if(!body)return;body.innerHTML='';for(let n=1;n<=100;n++){const f=figures(selectedPrice,n),tr=document.createElement('tr');if(n===selectedSlot)tr.className='bg-thrifty-mint/70 font-semibold';[String(n),(f.tvc>=0?'+':'')+f.tvc.toFixed(2)+'%',money(f.deposit),money(f.monthly),money(f.total)].forEach(v=>{const td=document.createElement('td');td.className='px-5 py-3 whitespace-nowrap';td.textContent=v;tr.appendChild(td);});body.appendChild(tr);}}
+    function updateCalculator(){const f=figures(selectedPrice,selectedSlot);document.getElementById('calc-tier-heading').textContent='Tier '+(tiers.indexOf(selectedPrice)+1)+' · '+money(selectedPrice);document.getElementById('slot-badge').textContent='Slot #'+selectedSlot;document.getElementById('calc-tvc-factor').textContent=f.factor.toFixed(4)+'×';document.getElementById('out-deposit').textContent=money(f.deposit);document.getElementById('out-monthly').textContent=money(f.monthly);document.getElementById('out-slot-position').textContent='Slot #'+selectedSlot+' · Month '+selectedSlot;document.getElementById('out-tvc-percent').textContent=(f.tvc>=0?'+':'')+f.tvc.toFixed(2)+'%';document.getElementById('out-total').textContent=money(f.total);document.getElementById('slot-persona-note').textContent='Illustrative calculation for Slot #'+selectedSlot+'. No availability check, reservation or registration is performed.';renderSchedule();}
+    function selectTierAndCalc(price){selectedPrice=price;document.querySelectorAll('.tier-btn').forEach(b=>{const active=Number(b.dataset.price)===price;b.className=active?'tier-btn py-3 px-2 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest':'tier-btn py-3 px-2 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700';});updateCalculator();document.getElementById('calculator').scrollIntoView({behavior:'smooth'});}
+    document.querySelectorAll('.tier-btn').forEach(b=>b.addEventListener('click',()=>selectTierAndCalc(Number(b.dataset.price))));
+    document.getElementById('slot-slider').addEventListener('input',e=>{selectedSlot=Number(e.target.value);updateCalculator();});
+    document.querySelectorAll('.faq-toggle').forEach(b=>b.addEventListener('click',()=>{const c=b.nextElementSibling,open=!c.classList.contains('hidden');document.querySelectorAll('.faq-content').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('.faq-icon').forEach(x=>x.textContent='+');if(!open){c.classList.remove('hidden');b.querySelector('.faq-icon').textContent='×';}}));
+    const menuButton=document.getElementById('mobile-menu-btn'),menu=document.getElementById('mobile-menu');if(menuButton&&menu)menuButton.addEventListener('click',()=>menu.classList.toggle('hidden'));updateCalculator();
   </script>/body>
 </html>
