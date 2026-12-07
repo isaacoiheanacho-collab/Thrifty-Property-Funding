@@ -1,10 +1,8 @@
-# Thrifty Property Funding
+# Thrifty ROSCA
 
-A standalone web platform for the Thrifty Property Funding programme, administered by Thrifty Technologies.
+The Thrifty ROSCA platform, operated by Thrifty Technologies Ltd.
 
 ## Project boundary
-
-This is a separate product from Thrifty ROSCA. It must not reuse ROSCA databases, tenants, circles, saver memberships, contribution or payout logic, APIs, or assumptions.
 
 The programme is administered by Thrifty. Applicants are assessed by Thrifty and do not become members merely by submitting an interest application. Membership begins only after Thrifty has approved the application, the applicant has selected a category, required documents have been accepted and signed, and Thrifty has verified acceptance and confirmed membership.
 
