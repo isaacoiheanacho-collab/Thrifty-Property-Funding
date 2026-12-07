@@ -70,7 +70,7 @@ app.use(express.json({ limit: "32kb" }));
 app.get("/api/health", (_req: Request, res: Response) => {
   res.status(200).json({
     status: "ok",
-    service: "thrifty-property-funding-api",
+    service: "thrifty-rosca-api",
     version: "0.1.0",
     timestamp: new Date().toISOString()
   });
@@ -207,5 +207,5 @@ app.use((error: unknown, _req: Request, res: Response, _next: NextFunction) => {
 });
 
 app.listen(port, host, () => {
-  console.log(`Thrifty Property Funding API listening on http://${host}:${port}`);
+  console.log(`Thrifty ROSCA API listening on http://${host}:${port}`);
 });
