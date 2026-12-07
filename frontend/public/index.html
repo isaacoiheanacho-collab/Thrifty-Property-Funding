@@ -1,317 +1,1175 @@
 <!DOCTYPE html>
-<html lang="en-GB" class="scroll-smooth">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thrifty | Own Your UK Home in 100 Months — 0% Interest</title>
-  <!-- Standalone compiled stylesheet: no runtime Tailwind CDN dependency -->
-  <link rel="stylesheet" href="./output.css" />
-<!-- Google Fonts: Inter & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Thrifty — 0% Interest UK Pooled Homeownership Cohorts</title>
+<meta name="description" content="100-member, 100-month UK property cohorts. 0% interest, sole ownership, tiered slot pricing across £150k, £200k and £250k cohorts." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-    /* Custom range slider styling for clean British fintech aesthetic */
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 8px;
-      border-radius: 999px;
-      background: #E2E8F0;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      margin-top: -6px;
-      background-color: #0F3D2E;
-      height: 20px;
-      width: 20px;
-      border-radius: 50%;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(15, 61, 46, 0.35);
-      transition: transform 0.15s ease;
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.12);
-    }
-    input[type="range"]::-moz-range-track {
-      height: 8px;
-      border-radius: 999px;
-      background: #E2E8F0;
-    }
-    input[type="range"]::-moz-range-thumb {
-      background-color: #0F3D2E;
-      height: 20px;
-      width: 20px;
-      border-radius: 50%;
-      border: 3px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(15, 61, 46, 0.35);
-    }
-  </style>
-<style>
-  #slot-grid { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:.45rem; }
-  .slot-option { min-width:0; min-height:2.25rem; border:1px solid #cbd5e1; border-radius:.55rem; background:#fff; color:#334155; font-size:.75rem; font-weight:700; cursor:pointer; transition:all .15s ease; }
-  .slot-option:hover:not(:disabled) { border-color:#0F3D2E; background:#ecfdf5; }
-  .slot-option.is-selected { background:#0F3D2E; border-color:#0F3D2E; color:#fff; }
-  .slot-option.is-taken { background:#f1f5f9; border-color:#e2e8f0; color:#94a3b8; cursor:not-allowed; text-decoration:line-through; }
-  .slot-option.is-unknown { border-style:dashed; }
-  .slot-legend { display:inline-block; width:.65rem; height:.65rem; border-radius:50%; margin-right:.3rem; vertical-align:middle; background:#0F3D2E; }
-  .slot-legend.taken { background:#cbd5e1; }
-  .slot-legend.checking { background:#f59e0b; }
-  @media (max-width:420px) { #slot-grid { gap:.3rem; } .slot-option { min-height:2rem; font-size:.68rem; } }
-</style>
-<style>
-  #slot-slider { width:100%; accent-color:#0F3D2E; cursor:pointer; }
-  #slot-slider:focus-visible { outline:2px solid #0F3D2E; outline-offset:4px; }
+/* ============================================================
+   THRIFTY DESIGN SYSTEM — upgraded
+   Merges editorial (forest/cream/gold) + product UI (slate/teal)
+   ============================================================ */
+:root{
+  --ink:#172b24;
+  --green:#17392e;
+  --green-2:#244b3d;
+  --cream:#f4f2eb;
+  --paper:#fbfaf6;
+  --muted:#737b73;
+  --line:#d9ddd5;
+  --gold:#c6a76a;
+  --gold-deep:#a58d5d;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:"DM Sans","Inter",Arial,sans-serif;
+  --display:"Manrope","Plus Jakarta Sans",Arial,sans-serif;
+  --radius:14px;
+  --radius-lg:22px;
+  --shadow-sm:0 1px 2px rgba(23,43,36,.06);
+  --shadow-md:0 8px 24px rgba(23,43,36,.08);
+  --shadow-lg:0 18px 48px rgba(23,43,36,.12);
+  --focus:0 0 0 3px rgba(198,167,106,.45);
+}
+*,*::before,*::after{box-sizing:border-box;border:0 solid var(--line)}
+html{line-height:1.5;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+h1,h2,h3,h4,h5,h6{font-family:var(--display);margin:0;font-weight:600;letter-spacing:-.04em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit;margin:0;padding:0}
+button{cursor:pointer;background:none;border:0}
+::selection{background:var(--green);color:#fff}
+:focus-visible{outline:none;box-shadow:var(--focus)}
+
+/* Layout helpers */
+.wrap{max-width:1240px;margin:0 auto;padding:0 6.5%}
+@media(max-width:640px){.wrap{padding:0 7%}}
+
+/* Buttons */
+.btn{
+  display:inline-flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:15px 20px;font-size:12px;font-weight:700;letter-spacing:.02em;
+  border-radius:10px;transition:transform .15s ease, background .2s ease, box-shadow .2s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn-forest{background:var(--green);color:#f7f5ed}
+.btn-forest:hover{background:var(--green-2);box-shadow:var(--shadow-md)}
+.btn-light{background:#f2eee3;color:var(--green)}
+.btn-light:hover{background:#fff;box-shadow:var(--shadow-md)}
+.btn-outline{border:1px solid var(--line);color:var(--ink);background:#fff}
+.btn-outline:hover{border-color:var(--green);background:var(--cream)}
+.btn-arrow{font-size:16px;line-height:1}
+
+/* ============================= HEADER ============================= */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  height:80px;padding:0 6.5%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(251,250,246,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(23,43,36,.09);
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+  width:38px;height:38px;display:grid;place-items:center;
+  background:var(--green);color:#f7f4e9;
+  font:800 20px var(--display);border-radius:50%;
+}
+.brand-copy{display:flex;flex-direction:column;gap:1px;letter-spacing:.13em}
+.brand-copy strong{font:800 13px var(--display)}
+.brand-copy small{font-size:8px;letter-spacing:.2em;color:var(--muted)}
+.main-nav{display:flex;gap:34px;font-size:12px;color:#526057}
+.main-nav a{position:relative;padding:6px 0;transition:color .15s}
+.main-nav a:hover{color:var(--gold-deep)}
+.main-nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .2s;
+}
+.main-nav a:hover::after{transform:scaleX(1)}
+.header-actions{display:flex;align-items:center;gap:18px}
+.header-cta{
+  font-size:12px;font-weight:700;padding:10px 0;
+  border-bottom:1px solid var(--green);transition:color .15s;
+}
+.header-cta:hover{color:var(--gold-deep)}
+.menu-toggle{display:none;font-size:22px;color:var(--ink);padding:6px}
+@media(max-width:900px){
+  .main-nav,.header-cta{display:none}
+  .menu-toggle{display:block}
+  .site-header{height:70px}
+}
+
+/* ============================= HERO ============================= */
+.hero{
+  position:relative;
+  background:linear-gradient(160deg,var(--green) 0%,#132e25 100%);
+  color:#f7f5ed;
+  padding:80px 0 90px;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 10%,rgba(198,167,106,.18),transparent 45%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:6%;
+  align-items:center;
+}
+.hero-copy{max-width:580px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:9px;letter-spacing:.19em;font-weight:700;
+  color:#c8d1c7;text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--gold)}
+.hero h1{
+  font:600 clamp(40px,5.2vw,68px)/1.06 var(--display);
+  letter-spacing:-.055em;margin:26px 0 20px;
+}
+.hero h1 em{font-family:var(--serif);font-weight:400;color:#c7b58d;letter-spacing:-.045em;font-style:italic}
+.hero-lede{max-width:480px;color:#d0d9d1;font-size:15px;line-height:1.9}
+.hero-lede strong{color:#f7f5ed;font-weight:700}
+.hero-actions{display:flex;align-items:center;gap:26px;margin-top:34px;flex-wrap:wrap}
+.hero-note{font-size:10px;color:#9eafa3;margin-top:26px;letter-spacing:.02em}
+.hero-stats{
+  display:flex;gap:0;margin-top:44px;
+  border-top:1px solid rgba(255,255,255,.14);
+  padding-top:26px;
+}
+.hero-stat{padding-right:32px;margin-right:32px;border-right:1px solid rgba(255,255,255,.14)}
+.hero-stat:last-child{border-right:0;margin-right:0;padding-right:0}
+.hero-stat strong{display:block;font:700 26px var(--display);letter-spacing:-.03em;color:#f7f5ed}
+.hero-stat span{font-size:10px;color:#9eafa3;letter-spacing:.08em;text-transform:uppercase;margin-top:4px;display:block}
+.hero-art{position:relative;min-height:440px}
+.hero-image{
+  position:absolute;inset:0 0 26px 0;border-radius:var(--radius-lg);
+  background:linear-gradient(180deg,rgba(12,28,21,.04),rgba(12,28,21,.35)),
+             url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85") center/cover;
+  box-shadow:var(--shadow-lg);
+}
+.image-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  display:flex;justify-content:space-between;
+  font-size:8px;letter-spacing:.14em;color:#d4ddd5;text-transform:uppercase;
+}
+.floating-note{
+  position:absolute;left:-30px;bottom:60px;
+  background:var(--paper);color:var(--ink);
+  padding:16px 20px;display:flex;align-items:center;gap:12px;
+  border-radius:12px;box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);
+}
+.note-icon{font-size:22px;color:var(--gold-deep)}
+.floating-note strong{font-size:11px;display:block}
+.floating-note small{font-size:9px;color:var(--muted);display:block;margin-top:2px}
+@media(max-width:900px){
+  .hero{padding:60px 0 70px}
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+  .hero-art{min-height:340px;margin-left:16px}
+  .hero-stats{flex-wrap:wrap;gap:18px}
+  .hero-stat{border-right:0;padding-right:0;margin-right:0}
+  .floating-note{left:-16px}
+}
+@media(max-width:480px){
+  .hero-actions{flex-direction:column;align-items:flex-start;gap:16px}
+  .hero-art{min-height:270px}
+  .floating-note{left:-10px;padding:12px 14px}
+  .floating-note strong{font-size:10px}
+}
+
+/* ============================= SECTIONS ============================= */
+.section{padding:110px 0}
+.section-kicker{
+  font-size:9px;letter-spacing:.19em;font-weight:700;
+  color:var(--gold-deep);text-transform:uppercase;
+  display:inline-block;
+}
+.section-title{
+  font:600 clamp(32px,3.8vw,50px)/1.14 var(--display);
+  letter-spacing:-.05em;margin:22px 0 0;
+}
+.section-title em{font-family:var(--serif);font-weight:400;color:var(--gold-deep);font-style:italic;letter-spacing:-.04em}
+.section-sub{max-width:560px;color:var(--muted);font-size:14px;line-height:1.85;margin-top:18px}
+@media(max-width:900px){.section{padding:80px 0}}
+
+/* Principles strip */
+.principles{background:var(--cream);padding:58px 0}
+.principles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7%}
+.principle-num{font:italic 20px var(--serif);color:var(--gold-deep)}
+.principles h3{font:700 16px var(--display);margin:16px 0 8px;letter-spacing:-.02em}
+.principles p{font-size:12px;line-height:1.8;color:var(--muted);max-width:280px}
+@media(max-width:800px){.principles-grid{grid-template-columns:1fr;gap:26px}.principles{padding:46px 0}}
+
+/* ============================= ABOUT ROSCA ============================= */
+.about{background:var(--paper);padding:110px 0;border-top:1px solid var(--line)}
+.about h2{font:600 clamp(30px,3.4vw,44px)/1.16 var(--display);letter-spacing:-.05em;margin:22px 0 0}
+.about h2 em{font-family:var(--serif);font-weight:400;color:var(--gold-deep);font-style:italic;letter-spacing:-.04em}
+.about-lead{font-family:var(--serif);font-style:italic;font-size:clamp(17px,1.8vw,22px);line-height:1.55;color:var(--green-2);letter-spacing:-.01em;margin-top:26px;max-width:760px}
+.about-lead strong{font-style:normal;font-weight:700;color:var(--ink)}
+.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:7%;margin-top:48px;align-items:start}
+.about-copy p{font-size:14px;line-height:1.95;color:#4f5a52;margin-bottom:18px}
+.about-copy p:last-child{margin-bottom:0}
+.about-copy strong{color:var(--ink);font-weight:700}
+.about-copy .about-em{color:var(--gold-deep);font-weight:700}
+.principles-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px 30px;box-shadow:var(--shadow-md);position:relative}
+.principles-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.principles-card h3{font:700 17px var(--display);letter-spacing:-.02em;margin:0 0 6px;color:var(--ink)}
+.principles-card .pc-kicker{font-size:9px;letter-spacing:.18em;font-weight:700;color:var(--gold-deep);text-transform:uppercase;display:block;margin-bottom:14px}
+.pc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
+.pc-list li{display:flex;gap:12px;align-items:flex-start}
+.pc-check{flex-shrink:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;margin-top:1px;background:rgba(198,167,106,.18);color:var(--green);font-size:11px;font-weight:800;border:1px solid rgba(198,167,106,.45)}
+.pc-list strong{display:block;font-size:12.5px;color:var(--ink);letter-spacing:-.01em;margin-bottom:2px}
+.pc-list span{display:block;font-size:11.5px;line-height:1.65;color:var(--muted)}
+@media(max-width:900px){.about{padding:80px 0}.about-grid{grid-template-columns:1fr;gap:36px;margin-top:36px}.principles-card{padding:26px 22px}}
+
+/* ============================= TIERS ============================= */
+.tiers{background:#eae9e0;padding:100px 0}
+.tiers-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:52px;flex-wrap:wrap}
+.tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tier-card{
+  background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:30px 28px;
+  display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .25s ease,border-color .2s ease;
+  position:relative;overflow:hidden;
+}
+.tier-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--gold),var(--green));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
+}
+.tier-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:transparent}
+.tier-card:hover::before{transform:scaleX(1)}
+.tier-badge{display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:.16em;font-weight:700;color:var(--gold-deep);text-transform:uppercase}
+.tier-badge::before{content:"";width:14px;height:1px;background:var(--gold)}
+.tier-name{font:700 26px var(--display);letter-spacing:-.03em;margin:14px 0 4px}
+.tier-meta{font-size:11px;color:var(--muted);letter-spacing:.02em}
+.tier-pool{
+  display:flex;align-items:baseline;gap:8px;margin:22px 0 20px;
+  padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.tier-pool strong{font:700 22px var(--display);letter-spacing:-.02em}
+.tier-pool span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.slot-anchors{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.anchor{background:var(--cream);border-radius:10px;padding:12px 10px;text-align:center}
+.anchor-label{font-size:8px;letter-spacing:.12em;font-weight:700;color:var(--gold-deep);text-transform:uppercase;display:block;margin-bottom:6px}
+.anchor-dep{display:block;font:700 15px var(--display);letter-spacing:-.02em}
+.anchor-mo{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+.anchor-total{display:block;font-size:9px;color:var(--muted);margin-top:5px;padding-top:5px;border-top:1px dashed var(--line)}
+.tier-cta{margin-top:auto;width:100%;justify-content:center;gap:10px}
+@media(max-width:1000px){.tier-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}}
+
+/* ============================= EXPLORER ============================= */
+.explorer{background:var(--paper);padding:100px 0}
+.explorer-head{margin-bottom:36px}
+.explorer-shell{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-md);overflow:hidden;
+}
+.tier-tabs{
+  display:flex;gap:6px;padding:16px 20px;border-bottom:1px solid var(--line);
+  background:var(--cream);flex-wrap:wrap;
+}
+.tier-tab{
+  padding:10px 18px;border-radius:9px;font-size:12px;font-weight:700;
+  color:#526057;transition:all .15s ease;letter-spacing:.01em;
+}
+.tier-tab:hover{background:rgba(23,43,36,.06);color:var(--ink)}
+.tier-tab.active{background:var(--green);color:#f7f5ed;box-shadow:var(--shadow-sm)}
+
+.explorer-body{padding:26px 24px 30px}
+@media(max-width:640px){.explorer-body{padding:20px 16px 24px}}
+
+.summary-strip{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+  padding:18px 20px;margin-bottom:24px;
+  background:linear-gradient(135deg,var(--cream),#f9f7f0);
+  border:1px solid var(--line);border-radius:var(--radius);
+}
+.summary-item span{display:block;font-size:9px;letter-spacing:.12em;font-weight:700;color:var(--gold-deep);text-transform:uppercase}
+.summary-item strong{display:block;font:700 18px var(--display);letter-spacing:-.02em;margin-top:4px;color:var(--ink)}
+.summary-item small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+@media(max-width:800px){.summary-strip{grid-template-columns:repeat(2,1fr)}}
+
+.explorer-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}
+@media(max-width:1000px){.explorer-cols{grid-template-columns:1fr}}
+
+/* Slot jumper */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel + .panel{margin-top:18px}
+.slider-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.slider-head label{font-size:13px;font-weight:700;color:var(--ink)}
+.slider-head .current{color:var(--green);font-weight:800}
+.anchor-btns{display:flex;gap:6px;flex-wrap:wrap}
+.anchor-btns button{
+  padding:6px 12px;font-size:11px;font-weight:700;border-radius:7px;
+  background:var(--cream);color:#526057;transition:all .15s;
+}
+.anchor-btns button:hover{background:var(--green);color:#f7f5ed}
+
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:8px;
+  border-radius:999px;background:var(--line);outline:none;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--green);border:3px solid #fff;box-shadow:0 2px 6px rgba(23,43,36,.35);
+  cursor:pointer;transition:transform .15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.12)}
+input[type="range"]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;background:var(--green);
+  border:3px solid #fff;box-shadow:0 2px 6px rgba(23,43,36,.35);cursor:pointer;
+}
+
+.slot-readout{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+  margin-top:18px;padding:16px;border-radius:12px;
+  background:var(--cream);border:1px solid var(--line);
+}
+.slot-readout .cell span{display:block;font-size:9px;letter-spacing:.12em;font-weight:700;color:var(--gold-deep);text-transform:uppercase}
+.slot-readout .cell strong{display:block;font:700 18px var(--display);letter-spacing:-.02em;margin-top:3px}
+.slot-readout .cell.total strong{color:var(--green)}
+.band-pill{
+  display:inline-block;padding:4px 10px;border-radius:999px;
+  font-size:10px;font-weight:700;letter-spacing:.02em;margin-top:4px;
+}
+.band-top{background:#dbeafe;color:#1e40af}
+.band-mid{background:#e8e5da;color:#5a4b2a}
+.band-entry{background:#fef3c7;color:#78350f}
+
+/* Table */
+.table-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.table-title{font:700 15px var(--display);letter-spacing:-.01em}
+.table-count{font-size:11px;color:var(--muted)}
+.filter-row{display:flex;gap:5px;flex-wrap:wrap}
+.filter-btn{
+  padding:6px 11px;font-size:11px;font-weight:700;border-radius:7px;
+  background:var(--cream);color:#526057;transition:all .15s;
+}
+.filter-btn:hover{background:#e3e0d4}
+.filter-btn.active{background:var(--ink);color:#f7f5ed}
+.table-scroll{max-height:440px;overflow-y:auto;border-radius:10px;border:1px solid var(--line)}
+.table-scroll table{width:100%;border-collapse:collapse;font-size:12px}
+.table-scroll thead th{
+  position:sticky;top:0;z-index:2;
+  background:var(--cream);color:var(--gold-deep);
+  font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+  padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);
+}
+.table-scroll thead th.num{text-align:right}
+.table-scroll tbody td{padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.table-scroll tbody td.num{text-align:right;font-variant-numeric:tabular-nums}
+.table-scroll tbody tr{cursor:pointer;transition:background .12s}
+.table-scroll tbody tr:hover{background:var(--cream)}
+.table-scroll tbody tr.selected{background:#e8f1ec;font-weight:600}
+.table-scroll tbody tr.anchor{background:#f9f7f0}
+.table-scroll tbody tr.selected.anchor{background:#e8f1ec}
+.table-scroll tbody tr:last-child td{border-bottom:0}
+.slot-name{font-weight:700;color:var(--ink)}
+.anchor-tag{
+  display:inline-block;margin-left:6px;padding:1px 6px;border-radius:4px;
+  background:var(--green);color:#fff;font-size:8px;font-weight:700;
+  letter-spacing:.06em;vertical-align:middle;
+}
+
+/* Fit checker */
+.fit-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;position:sticky;top:100px}
+.fit-panel h3{font:700 20px var(--display);letter-spacing:-.02em;margin:6px 0 4px}
+.fit-panel .lead{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:22px}
+.field{margin-bottom:20px}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.field-head label{font-size:11px;font-weight:700;color:var(--ink);letter-spacing:.01em}
+.field-head .val{font:700 14px var(--display);color:var(--green);font-variant-numeric:tabular-nums}
+.field-scale{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:5px}
+
+.fit-result{
+  margin-top:22px;padding:16px;border-radius:12px;
+  background:var(--cream);border:1px solid var(--line);
+}
+.fit-result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.fit-result-head span:first-child{font-size:9px;letter-spacing:.12em;font-weight:700;color:var(--gold-deep);text-transform:uppercase}
+.fit-summary{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5}
+.fit-detail{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
+.fit-apply{width:100%;margin-top:14px;justify-content:center}
+
+/* ============================= ALLOCATION RULES ============================= */
+.rules{background:var(--cream);padding:100px 0}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:44px;align-items:start}
+.rules-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rule-num{font:italic 22px var(--serif);color:var(--gold-deep);line-height:1}
+.rule h3{font:700 15px var(--display);letter-spacing:-.01em;margin-bottom:6px}
+.rule p{font-size:12px;color:var(--muted);line-height:1.8}
+.band-list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.band-row{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.band-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.band-dot.top{background:#3b82f6}
+.band-dot.mid{background:#a58d5d}
+.band-dot.entry{background:#d97706}
+.band-row strong{font-size:12px;display:block;letter-spacing:-.01em}
+.band-row small{font-size:10px;color:var(--muted);display:block;margin-top:2px}
+.rules-note{font-size:11px;color:var(--muted);line-height:1.8;margin-top:20px;padding:14px 16px;background:rgba(198,167,106,.12);border-left:3px solid var(--gold);border-radius:0 8px 8px 0}
+@media(max-width:900px){.rules-grid{grid-template-columns:1fr;gap:36px}}
+
+/* ============================= FAQ ============================= */
+.faq{padding:100px 0}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;margin-top:40px}
+.faq-list details{border-top:1px solid var(--line);padding:20px 0}
+.faq-list details:last-child{border-bottom:1px solid var(--line)}
+.faq-list summary{
+  list-style:none;cursor:pointer;font-size:14px;font-weight:600;
+  display:flex;justify-content:space-between;gap:20px;align-items:flex-start;
+}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary .plus{
+  font-size:18px;color:var(--gold-deep);font-weight:400;
+  transition:transform .2s ease;flex-shrink:0;
+}
+.faq-list details[open] summary .plus{transform:rotate(45deg)}
+.faq-list details p{font-size:12px;line-height:1.8;color:var(--muted);max-width:600px;margin-top:14px}
+@media(max-width:900px){.faq-grid{grid-template-columns:1fr;gap:24px}}
+
+/* ============================= FOOTER ============================= */
+.site-footer{background:#112a21;color:#dfe5dc;padding:52px 6.5% 30px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}
+.footer-brand .brand-mark{background:#e9e7dc;color:var(--green)}
+.footer-brand .brand-copy strong{font-size:12px;color:#f0eee4}
+.footer-brand .brand-copy small{color:#9eafa3}
+.footer-tag{font-size:11px;color:#9eafa3;line-height:1.8;margin-top:16px;max-width:320px}
+.footer-col h4{font:700 11px var(--display);letter-spacing:.14em;text-transform:uppercase;color:#c6a76a;margin-bottom:14px}
+.footer-col a{display:block;font-size:11px;color:#aebbb0;padding:5px 0;transition:color .15s}
+.footer-col a:hover{color:#f0eee4}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:24px;font-size:10px;color:#8a9a8f}
+.footer-legal{grid-column:1/-1;font-size:10px;line-height:1.7;color:#8a9a8f;max-width:900px;margin-top:20px}
+@media(max-width:800px){.footer-grid{grid-template-columns:1fr;gap:28px}.footer-bottom{flex-direction:column}}
+
+/* Utility */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </head>
-<body class="bg-thrifty-alabaster text-thrifty-slate antialiased selection:bg-thrifty-forest selection:text-white">
+<body>
 
-  <!-- ==================== 1. NAVIGATION BAR ==================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-18 py-4">
-        <!-- Brand Logo -->
-        <a href="#" class="flex items-center gap-2.5 group">
-          <div class="w-10 h-10 rounded-xl bg-thrifty-forest flex items-center justify-center text-white shadow-sm group-hover:bg-thrifty-emerald transition">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
-            </svg>
-          </div>
-          <div>
-            <span class="font-display font-extrabold text-xl tracking-tight text-thrifty-forest block leading-none">Thrifty</span>
-            <span class="text-[11px] font-medium text-slate-500 tracking-wide uppercase">UK Property Cohorts</span>
-          </div>
-        </a>
+<!-- ============================= HEADER ============================= -->
+<header class="site-header">
+  <a href="#" class="brand" aria-label="Thrifty home">
+    <span class="brand-mark">T</span>
+    <span class="brand-copy"><strong>THRIFTY</strong><small>UK COHORTS</small></span>
+  </a>
+  <nav class="main-nav" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#model">The Model</a>
+    <a href="#tiers">Property Tiers</a>
+    <a href="#explorer">100-Slot Explorer</a>
+    <a href="#rules">Allocation Rules</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="header-actions">
+    <a href="#explorer" class="header-cta">Join Free</a>
+    <button class="menu-toggle" aria-label="Open menu">☰</button>
+  </div>
+</header>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-          <a href="#comparison" class="hover:text-thrifty-forest transition">The Thrifty Model</a>
-          <a href="#how-it-works" class="hover:text-thrifty-forest transition">How It Works</a>
-          <a href="#tiers" class="hover:text-thrifty-forest transition">Property Tiers</a>
-          <a href="#calculator" class="hover:text-thrifty-forest transition">100-Slot Payment Explorer</a>
-          <a href="#security" class="hover:text-thrifty-forest transition">Security &amp; Legal</a>
-          <a href="#faq" class="hover:text-thrifty-forest transition">FAQ</a>
-        </nav>
-
-        <!-- Desktop CTAs -->
-        <div class="hidden md:flex items-center gap-3">
-          <a href="#tiers" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-thrifty-forest hover:bg-thrifty-mint transition">
-            Explore Tiers
-          </a>
-          <button onclick="document.getElementById('tiers').scrollIntoView({behavior:'smooth'})" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-thrifty-forest text-white hover:bg-thrifty-emerald shadow-sm transition">
-            Join Free
-          </button>
-        </div>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-slate-100 space-y-2">
-        <a href="#comparison" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-thrifty-mint">Why 0% Interest</a>
-        <a href="#how-it-works" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-thrifty-mint">How It Works</a>
-        <a href="#tiers" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-thrifty-mint">Property Tiers</a>
-        <a href="#calculator" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-thrifty-mint">100-Slot Payment Explorer</a>
-        <a href="#security" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-thrifty-mint">Security &amp; Legal</a>
-        <a href="#faq" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-thrifty-mint">FAQ</a>
-        <div class="pt-3 flex flex-col gap-2">
-          <a href="#tiers" class="w-full text-center px-4 py-3 rounded-xl text-sm font-semibold border border-thrifty-forest text-thrifty-forest">Explore Tiers</a>
-          <button onclick="document.getElementById('tiers').scrollIntoView({behavior:'smooth'})" class="w-full px-4 py-3 rounded-xl text-sm font-semibold bg-thrifty-forest text-white">Join Thrifty Free</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== 2. HERO SECTION ==================== -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-white via-thrifty-alabaster to-thrifty-mint/40 pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-200/70">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="max-w-4xl mx-auto text-center">
-        <!-- Pill Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-thrifty-mint border border-thrifty-forest/15 text-thrifty-forest text-xs sm:text-sm font-semibold mb-6">
-          <span class="w-2 h-2 rounded-full bg-thrifty-amber animate-pulse"></span>
-          100-Member UK Pooled Homeownership Association • Powered by Thrifty Software
-        </div>
-
-        <!-- Bold Headline -->
-        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 leading-[1.12]">
-          Own Your UK Home in <span class="text-thrifty-forest">100 Months.</span><br class="hidden sm:inline" />
-          <span class="text-thrifty-gold">0% Interest.</span> Zero Bank Debt.
-        </h1>
-
-        <!-- Concise Subheadline -->
-        <p class="mt-6 text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          Explore Thrifty's proposed 100-member, 100-month property funding model. Compare three property categories, understand how slot-based deposits and monthly contributions work, and review how eligibility and slot selection are intended to operate.
+<!-- ============================= HERO ============================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">100-Member UK Pooled Homeownership Association</span>
+        <h1>Own your UK home in <em>100 months.</em><br/>0% interest. Zero bank debt.</h1>
+        <p class="hero-lede">
+          Thrifty organises <strong>100 UK buyers</strong> into <strong>100-month cohorts</strong> where one member receives property keys each month until all 100 members hold <strong>sole ownership</strong>. Early slots carry higher upfront deposits; late slots ease the cost of renting while waiting.
         </p>
-
-        <!-- Dual CTAs -->
-        <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button onclick="document.getElementById('tiers').scrollIntoView({behavior:'smooth'})" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold bg-thrifty-forest text-white hover:bg-thrifty-emerald shadow-lg shadow-thrifty-forest/20 transition flex items-center justify-center gap-2">
-            <span>Join Thrifty Free</span>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </button>
-          <a href="#calculator" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold bg-white text-thrifty-forest border-2 border-thrifty-forest/20 hover:border-thrifty-forest hover:bg-thrifty-mint/40 transition flex items-center justify-center gap-2">
-            <svg class="w-5 h-5 text-thrifty-amber" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
-            <span>Calculate Your Slot</span>
-          </a>
+        <div class="hero-actions">
+          <a href="#explorer" class="btn btn-light">Explore the 100 slots <span class="btn-arrow">→</span></a>
+          <a href="#about" class="btn" style="color:#f7f5ed;padding:15px 0">How it works</a>
+        </div>
+        <p class="hero-note">Illustrative model information — not a mortgage offer or guarantee of property acquisition.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>0%</strong><span>Interest</span></div>
+          <div class="hero-stat"><strong>100</strong><span>Members / Cohort</span></div>
+          <div class="hero-stat"><strong>8.33 yrs</strong><span>Max tenure</span></div>
+          <div class="hero-stat"><strong>100%</strong><span>Sole ownership</span></div>
         </div>
       </div>
-
-      <!-- 4 Key Trust Metrics Bar -->
-      <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm text-center">
-          <div class="font-display font-extrabold text-2xl sm:text-3xl text-thrifty-forest">0% Interest</div>
-          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500">Pure peer-to-peer pooled principal</div>
-        </div>
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm text-center">
-          <div class="font-display font-extrabold text-2xl sm:text-3xl text-thrifty-forest">8.33 Years</div>
-          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500">100-month max cohort tenure</div>
-        </div>
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm text-center">
-          <div class="font-display font-extrabold text-2xl sm:text-3xl text-thrifty-forest">Individual Property</div>
-          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500">One member · one intended property</div>
-        </div>
-        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-sm text-center">
-          <div class="font-display font-extrabold text-2xl sm:text-3xl text-thrifty-gold">0% Interest Model</div>
-          <div class="mt-1 text-xs sm:text-sm font-medium text-slate-500">Proposed 100-month funding structure</div>
+      <div class="hero-art">
+        <div class="hero-image" role="img" aria-label="Modern UK home interior"></div>
+        <div class="image-caption"><span>Regional UK budgets</span><span>£150k – £250k</span></div>
+        <div class="floating-note">
+          <span class="note-icon">◎</span>
+          <span><strong>One member. One property.</strong><small>No co-buying. No shared slots.</small></span>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ==================== 3. THE THRIFTY MODEL ==================== -->
-  <section id="comparison" class="py-20 bg-white border-b border-slate-200/70"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="max-w-3xl mx-auto text-center mb-14"><span class="text-xs font-bold uppercase tracking-widest text-thrifty-gold">A Different Route to Homeownership</span><h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">A 100-Month Property Funding Model</h2><p class="mt-4 text-base sm:text-lg text-slate-600">Thrifty is designed around 100 members, 100 individual property positions and a 100-month cycle. Each member is seeking to acquire their own property—not a shared property or co-ownership interest.</p></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto"><div class="rounded-3xl bg-slate-50 border border-slate-200 p-7 sm:p-9"><div class="inline-flex px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wide">Traditional mortgage route</div><h3 class="mt-4 font-display font-bold text-2xl text-slate-900">Longer repayment term</h3><p class="mt-3 text-sm text-slate-600 leading-relaxed">A mortgage can let a buyer move into a home earlier, with repayments spread over a longer term. Actual costs depend on the lender and buyer.</p></div><div class="rounded-3xl bg-thrifty-forest text-white p-7 sm:p-9 shadow-xl"><div class="inline-flex px-3 py-1 rounded-full bg-thrifty-amber text-white text-xs font-bold uppercase tracking-wide">Thrifty proposed model</div><h3 class="mt-4 font-display font-bold text-2xl text-white">100 months • 0% interest model</h3><p class="mt-3 text-sm text-emerald-100 leading-relaxed">The model uses a 13% average deposit and allocates the remaining 87% across 100 monthly contributions. A slot-based TVC adjustment changes both figures together.</p><div class="mt-6 grid grid-cols-2 gap-3"><div class="rounded-2xl bg-white/10 p-4"><div class="text-xs text-emerald-100">Average deposit</div><div class="mt-1 font-display font-extrabold text-2xl">13%</div></div><div class="rounded-2xl bg-white/10 p-4"><div class="text-xs text-emerald-100">Monthly period</div><div class="mt-1 font-display font-extrabold text-2xl">100</div></div></div><p class="mt-5 text-xs text-emerald-100/80">Illustrative model information, not a mortgage offer or a guarantee of property acquisition. Final operation is subject to legal, financial and operational arrangements.</p></div></div></div></section>
+<!-- ============================= ABOUT ROSCA ============================= -->
+<section id="about" class="about">
+  <div class="wrap">
+    <span class="section-kicker">About Thrifty ROSCA</span>
+    <h2>An Association of Common Interest for <em>intended homeowners.</em></h2>
 
-  <!-- ==================== 4. HOW IT WORKS ==================== -->
-  <section id="how-it-works" class="py-20 bg-thrifty-alabaster border-b border-slate-200/70"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="max-w-3xl mx-auto text-center mb-16"><span class="text-xs font-bold uppercase tracking-widest text-thrifty-forest">The 100-Month Journey</span><h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">From Membership to Your Own Property</h2><p class="mt-4 text-base sm:text-lg text-slate-600">A proposed 100-member, 100-position model. Each participant's intended outcome is to acquire their own property, not a shared property or shared ownership.</p></div><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"><div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm"><div class="w-12 h-12 rounded-2xl bg-thrifty-mint text-thrifty-forest font-display font-extrabold text-lg flex items-center justify-center mb-5">01</div><h3 class="font-display font-bold text-xl text-slate-900">Explore the model</h3><p class="mt-3 text-sm text-slate-600">Review categories, the 100-month term, payment schedule and risks before deciding whether the model suits your circumstances.</p></div><div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm"><div class="w-12 h-12 rounded-2xl bg-thrifty-mint text-thrifty-forest font-display font-extrabold text-lg flex items-center justify-center mb-5">02</div><h3 class="font-display font-bold text-xl text-slate-900">Prove affordability</h3><p class="mt-3 text-sm text-slate-600">Verified net income, take-home pay, existing rent, regular commitments and available deposit help determine a sustainable slot band.</p></div><div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm"><div class="w-12 h-12 rounded-2xl bg-thrifty-mint text-thrifty-forest font-display font-extrabold text-lg flex items-center justify-center mb-5">03</div><h3 class="font-display font-bold text-xl text-slate-900">Choose an eligible slot</h3><p class="mt-3 text-sm text-slate-600">Members choose from positions within their approved band. FCFS priority is based on completed verification and deposit commitment—not account creation alone.</p></div><div class="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm"><div class="w-12 h-12 rounded-2xl bg-thrifty-mint text-thrifty-forest font-display font-extrabold text-lg flex items-center justify-center mb-5">04</div><h3 class="font-display font-bold text-xl text-slate-900">Acquire your own property</h3><p class="mt-3 text-sm text-slate-600">The intended outcome is an individual property acquisition in the member's own name, subject to the final legal and funding structure.</p></div></div></div></section>
+    <p class="about-lead">
+      A mutual association of intended homeowners building <strong>0%-interest sole homeownership</strong> together.
+    </p>
+    <p class="about-lead" style="font-size:clamp(15px,1.5vw,18px);color:#5c6a60;margin-top:14px">
+      Thrifty ROSCA brings together <strong>100 prospective UK homeowners</strong> in <strong>100-month (8.33-year) mutual cohorts</strong> where one member acquires their own property each month until all 100 members hold sole title. Early slots carry higher upfront deposits and monthly contributions because keys arrive sooner and rent stops immediately; late slots carry lower deposits and lower monthly payments to ease the cost of renting while waiting.
+    </p>
 
-  <!-- ==================== 5. PROPERTY CATEGORIES ==================== -->
-  <section id="tiers" class="py-20 bg-white border-b border-slate-200/70"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-  <div class="max-w-3xl mx-auto text-center mb-14"><span class="text-xs font-bold uppercase tracking-widest text-thrifty-gold">Three Property Categories</span><h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Choose Your Property Category</h2><p class="mt-4 text-base sm:text-lg text-slate-600">Each category uses a 13% average deposit and the remaining 87% across 100 monthly contributions. Each card shows Slot 1, Slot 50 and Slot 100.</p></div>
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-  <div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7 sm:p-8"><span class="px-3 py-1 rounded-full bg-thrifty-mint text-thrifty-forest text-xs font-bold">TIER 1</span><h3 class="mt-4 font-display font-extrabold text-2xl text-slate-900">Starter / Regional</h3><div class="mt-2 font-display font-extrabold text-4xl text-thrifty-forest">£150,000</div><div class="mt-6 space-y-3 bg-white rounded-2xl p-4 border border-slate-200 text-sm"><div class="flex justify-between"><span>Average deposit · 13%</span><strong>£19,500</strong></div><div class="flex justify-between"><span>Average monthly</span><strong>£1,305</strong></div><div class="border-t pt-3"><div class="flex justify-between"><span>Slot 1</span><strong>£30,000 + £2,008/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 50</span><strong>£19,606 + £1,312/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 100</span><strong>£9,000 + £602/mo</strong></div></div></div><button onclick="selectTierAndCalc(150000)" class="mt-8 w-full py-3.5 rounded-xl font-bold text-sm bg-white text-thrifty-forest border-2 border-thrifty-forest">Explore Tier 1 slots</button></div>
-  <div class="rounded-3xl bg-white border-2 border-thrifty-forest p-7 sm:p-8 shadow-xl"><span class="px-3 py-1 rounded-full bg-thrifty-forest text-white text-xs font-bold">TIER 2</span><h3 class="mt-4 font-display font-extrabold text-2xl text-slate-900">Family</h3><div class="mt-2 font-display font-extrabold text-4xl text-thrifty-forest">£200,000</div><div class="mt-6 space-y-3 bg-thrifty-alabaster rounded-2xl p-4 border border-slate-200 text-sm"><div class="flex justify-between"><span>Average deposit · 13%</span><strong>£26,000</strong></div><div class="flex justify-between"><span>Average monthly</span><strong>£1,740</strong></div><div class="border-t pt-3"><div class="flex justify-between"><span>Slot 1</span><strong>£40,000 + £2,677/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 50</span><strong>£26,141 + £1,749/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 100</span><strong>£12,000 + £803/mo</strong></div></div></div><button onclick="selectTierAndCalc(200000)" class="mt-8 w-full py-3.5 rounded-xl font-bold text-sm bg-thrifty-forest text-white">Explore Tier 2 slots</button></div>
-  <div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7 sm:p-8"><span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">TIER 3</span><h3 class="mt-4 font-display font-extrabold text-2xl text-slate-900">Executive / Higher Value</h3><div class="mt-2 font-display font-extrabold text-4xl text-thrifty-forest">£250,000</div><div class="mt-6 space-y-3 bg-white rounded-2xl p-4 border border-slate-200 text-sm"><div class="flex justify-between"><span>Average deposit · 13%</span><strong>£32,500</strong></div><div class="flex justify-between"><span>Average monthly</span><strong>£2,175</strong></div><div class="border-t pt-3"><div class="flex justify-between"><span>Slot 1</span><strong>£50,000 + £3,346/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 50</span><strong>£32,677 + £2,187/mo</strong></div><div class="flex justify-between mt-2"><span>Slot 100</span><strong>£15,000 + £1,004/mo</strong></div></div></div><button onclick="selectTierAndCalc(250000)" class="mt-8 w-full py-3.5 rounded-xl font-bold text-sm bg-white text-thrifty-forest border-2 border-thrifty-forest">Explore Tier 3 slots</button></div></div>
-  <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8"><div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7"><h3 class="font-display font-bold text-xl text-slate-900">How slots are chosen</h3><p class="mt-3 text-sm text-slate-600">Eligibility is based on verified net take-home income, available deposit, existing rent and other regular financial commitments—not gross salary alone.</p><div class="mt-5 space-y-3 text-sm"><div><strong class="text-thrifty-forest">Early band · Slots 1–30</strong><p class="text-slate-600">Higher deposit and monthly contribution; earlier property position.</p></div><div><strong class="text-thrifty-forest">Middle band · Slots 31–70</strong><p class="text-slate-600">Mid-range deposit and contribution; mid-cycle position.</p></div><div><strong class="text-thrifty-forest">Entry / rent-squeezed band · Slots 71–100</strong><p class="text-slate-600">Lower deposit and contribution; later position while rent may continue.</p></div></div></div><div class="rounded-3xl bg-white border border-slate-200 p-7"><h3 class="font-display font-bold text-xl text-slate-900">Salary threshold &amp; first-come, first-served</h3><ol class="mt-4 space-y-3 text-sm text-slate-600 list-decimal pl-5"><li>Submit evidence of net income, rent, regular commitments and available deposit.</li><li>Affordability assessment determines the eligible slot band. Gross salary alone does not determine eligibility.</li><li>Within the approved band, FCFS priority is based on completed verification and deposit commitment—not merely account creation.</li><li>Members choose from positions available in their approved band. An enquiry does not reserve a slot.</li><li>Affordability may be reviewed if income, rent or commitments materially change.</li></ol><p class="mt-5 text-xs text-slate-500">Exact numerical income and rent-ratio cut-offs must be formally set in cohort rules before enrolment; no universal salary figure is invented here.</p></div></div></div></section>
-
-  <!-- ==================== 6. INTERACTIVE 100-SLOT EXPLORER ==================== -->
-  <section id="calculator" class="py-20 bg-thrifty-mint/45 border-b border-slate-200/70"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-  <div class="max-w-3xl mx-auto text-center mb-12"><span class="text-xs font-bold uppercase tracking-widest text-thrifty-forest">Interactive Payment Explorer</span><h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Explore All 100 Slots</h2><p class="mt-3 text-base sm:text-lg text-slate-600">Choose a category and slot number. Your deposit and monthly contribution update instantly. No availability check or registration is performed.</p></div>
-  <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden"><div class="grid grid-cols-1 lg:grid-cols-12">
-  <div class="lg:col-span-6 p-7 sm:p-9 border-b lg:border-b-0 lg:border-r border-slate-200 space-y-7"><div><label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">1. Property category</label><div class="grid grid-cols-3 gap-2.5"><button type="button" data-price="150000" class="tier-btn py-3 px-2 rounded-xl text-sm font-bold border-2 border-slate-200">Tier 1<br><span class="text-xs">£150,000</span></button><button type="button" data-price="200000" class="tier-btn py-3 px-2 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest">Tier 2<br><span class="text-xs">£200,000</span></button><button type="button" data-price="250000" class="tier-btn py-3 px-2 rounded-xl text-sm font-bold border-2 border-slate-200">Tier 3<br><span class="text-xs">£250,000</span></button></div></div>
-  <div><div class="flex items-center justify-between mb-2"><label for="slot-slider" class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Select slot (1–100)</label><span id="slot-badge" class="px-3 py-1 rounded-full bg-thrifty-forest text-white text-xs font-bold">Slot #50</span></div><input id="slot-slider" type="range" min="1" max="100" step="1" value="50" class="w-full"><div class="flex justify-between text-xs text-slate-500 mt-2"><span>Slot 1 · Earliest</span><span>Slot 100 · Latest</span></div><p id="slot-persona-note" class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200">Illustrative calculation only. It does not check or reserve slot availability.</p></div>
-  <div class="rounded-2xl bg-thrifty-alabaster border border-slate-200 p-4"><div class="text-xs font-bold uppercase tracking-wider text-slate-500">The calculation</div><p class="mt-2 text-sm text-slate-700">Average deposit = 13% of property value. The remaining 87% is divided over 100 months. The slot adjustment moves in a straight line from +53.85% at Slot 1 to −53.85% at Slot 100 and applies equally to both amounts.</p></div></div>
-  <div class="lg:col-span-6 p-7 sm:p-9 bg-thrifty-forest text-white flex flex-col justify-between"><div><div class="flex items-center justify-between border-b border-white/15 pb-4"><div><span class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Your indicative schedule</span><h3 id="calc-tier-heading" class="font-display font-bold text-xl mt-1">Tier 2 · £200,000</h3></div><span id="calc-tvc-factor" class="px-3 py-1 rounded-lg bg-white/10 text-amber-300 text-xs font-bold">1.0000×</span></div>
-  <div class="mt-6 grid grid-cols-2 gap-4"><div class="bg-white/10 rounded-2xl p-4"><div class="text-xs text-emerald-200">Upfront deposit</div><div id="out-deposit" class="mt-1 font-display font-extrabold text-2xl">£26,000</div><div class="text-[11px] text-emerald-200/80 mt-1">13% base × slot factor</div></div><div class="bg-white/10 rounded-2xl p-4"><div class="text-xs text-emerald-200">Monthly contribution</div><div id="out-monthly" class="mt-1 font-display font-extrabold text-2xl text-amber-300">£1,740</div><div class="text-[11px] text-emerald-200/80 mt-1">100 monthly payments</div></div></div>
-  <div class="mt-6 space-y-3 text-sm border-t border-white/15 pt-5"><div class="flex justify-between"><span class="text-emerald-100">Selected position</span><strong id="out-slot-position">Slot #50 · Month 50</strong></div><div class="flex justify-between"><span class="text-emerald-100">TVC adjustment</span><strong id="out-tvc-percent">+0.54%</strong></div><div class="flex justify-between"><span class="text-emerald-100">Total over 100 months</span><strong id="out-total">£200,000</strong></div><p class="text-xs text-emerald-100/80">Rounded to nearest pound. Excludes legal, tax, conveyancing, valuation and other property transaction costs.</p></div></div><div class="mt-7"><a href="#slot-schedule" class="block text-center w-full py-3.5 rounded-xl font-bold text-sm bg-thrifty-amber text-white">View full 100-slot schedule</a></div></div></div></div>
-  <div id="slot-schedule" class="max-w-5xl mx-auto mt-10 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden"><div class="p-6 sm:p-8 border-b"><h3 class="font-display font-bold text-2xl text-slate-900">Complete 100-slot schedule</h3><p class="mt-2 text-sm text-slate-600">Every slot deposit, monthly contribution and total for the selected category.</p></div><div class="overflow-x-auto max-h-[620px] overflow-y-auto"><table class="w-full text-sm text-left"><thead class="sticky top-0 bg-thrifty-alabaster text-slate-600"><tr><th class="px-5 py-3">Slot</th><th class="px-5 py-3">TVC</th><th class="px-5 py-3">Deposit</th><th class="px-5 py-3">Monthly</th><th class="px-5 py-3">100-month total</th></tr></thead><tbody id="slot-schedule-body" class="divide-y divide-slate-100"></tbody></table></div></div>
-  </div></section>
-  <!-- ==================== 7. SECURITY & LEGAL FRAMEWORK ==================== -->
-  <section id="security" class="py-20 bg-white border-b border-slate-200/70"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="max-w-3xl mx-auto text-center mb-14"><span class="text-xs font-bold uppercase tracking-widest text-thrifty-gold">Safeguards Before Launch</span><h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Legal Structure, Funds &amp; Property Security</h2><p class="mt-4 text-base sm:text-lg text-slate-600">The final legal and operational structure must be established before any cohort accepts funds or promises a property acquisition.</p></div><div class="grid grid-cols-1 md:grid-cols-3 gap-8"><div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7 sm:p-8"><span class="text-xs font-bold uppercase tracking-wider text-thrifty-gold">01 · Affordability</span><h3 class="mt-2 font-display font-bold text-xl text-slate-900">Responsible slot assessment</h3><p class="mt-3 text-sm text-slate-600 leading-relaxed">Net income, existing rent, financial commitments, deposit evidence and resilience to changes over the 100-month term should be assessed before a slot is confirmed.</p></div><div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7 sm:p-8"><span class="text-xs font-bold uppercase tracking-wider text-thrifty-gold">02 · Property law</span><h3 class="mt-2 font-display font-bold text-xl text-slate-900">Ownership and security documents</h3><p class="mt-3 text-sm text-slate-600 leading-relaxed">Independent UK property and financial-services advice must determine how each member acquires title, what security (if any) is registered, how default is handled and when any security is released.</p></div><div class="rounded-3xl bg-thrifty-alabaster border border-slate-200 p-7 sm:p-8"><span class="text-xs font-bold uppercase tracking-wider text-thrifty-gold">03 · Client funds</span><h3 class="mt-2 font-display font-bold text-xl text-slate-900">Authorised payment arrangements</h3><p class="mt-3 text-sm text-slate-600 leading-relaxed">Any client-money, custody, escrow or payment arrangement must be designed with appropriately authorised providers and reviewed for UK regulatory compliance before launch.</p></div></div><p class="mt-8 text-sm text-slate-500 max-w-4xl mx-auto text-center">These are matters to be implemented and documented, not claims that a trustee, escrow provider, first legal charge or regulatory approval is already in place. Website illustrations do not replace the cohort agreement or independent legal advice.</p></div></section>
-
-  <!-- ==================== 8. FREQUENTLY ASKED QUESTIONS ==================== -->
-  <section id="faq" class="py-20 bg-thrifty-alabaster"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-12"><span class="text-xs font-bold uppercase tracking-widest text-thrifty-forest">The Model Explained</span><h2 class="mt-2 font-display font-extrabold text-3xl sm:text-4xl text-slate-900">Frequently Asked Questions</h2></div><div class="space-y-4">
-  <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden"><button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-slate-900"><span>Does every member get their own property?</span><span class="faq-icon text-thrifty-forest text-xl font-bold">+</span></button><div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">Yes. The intended model is one member, one individual property acquisition. It is not co-buying, shared ownership or shared slots.</div></div>
-  <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden"><button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-slate-900"><span>How are the deposit and monthly contribution calculated?</span><span class="faq-icon text-thrifty-forest text-xl font-bold">+</span></button><div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">The average deposit is 13% of the target property value. The remaining 87% is divided across 100 monthly contributions. A slot-specific TVC multiplier adjusts both amounts equally, from +53.85% at Slot 1 to −53.85% at Slot 100.</div></div>
-  <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden"><button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-slate-900"><span>How are slots chosen?</span><span class="faq-icon text-thrifty-forest text-xl font-bold">+</span></button><div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">Verified net income, rent, other financial commitments and available deposit determine the eligible slot band. First-come, first-served priority applies within that band after verification and deposit commitment. Creating an account does not reserve a slot.</div></div>
-  <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden"><button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-slate-900"><span>Does the calculator show live slot availability?</span><span class="faq-icon text-thrifty-forest text-xl font-bold">+</span></button><div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">No. It is an illustrative calculator only. It does not check availability, reserve a slot or submit a registration.</div></div>
-  <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden"><button type="button" class="faq-toggle w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-slate-900"><span>Are the legal and payment arrangements already in place?</span><span class="faq-icon text-thrifty-forest text-xl font-bold">+</span></button><div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-slate-600 leading-relaxed border-t border-slate-100 pt-4">The final property ownership, security, funds-handling and regulatory arrangements must be established and independently reviewed before enrolment or accepting member funds. This website does not represent that those arrangements are already in place.</div></div>
-  </div></div></section>
-
-  <!-- ==================== 9. BOTTOM CTA BANNER ==================== -->
-  <section class="py-16 bg-thrifty-forest text-white">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="font-display font-extrabold text-3xl sm:text-4xl">
-        Explore the 100-Month Property Funding Model
-      </h2>
-      <p class="mt-4 text-base sm:text-lg text-emerald-100 max-w-2xl mx-auto">
-        Explore the three property categories, inspect the full 100-slot payment schedule and understand the proposed eligibility rules before any cohort opens.
-      </p>
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <button onclick="document.getElementById('tiers').scrollIntoView({behavior:'smooth'})" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base bg-thrifty-amber text-white hover:bg-amber-600 shadow-lg transition">
-          Create Free Member Account
-        </button>
-        <a href="#calculator" class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base bg-white/10 text-white border border-white/20 hover:bg-white/20 transition">
-          Compare All 100 Slots
-        </a>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p><strong>Thrifty ROSCA</strong> is a member-focused <strong>association of common interest</strong> created by and for intended UK homeowners who share one clear goal: acquiring an individual home without decades of compound mortgage interest.</p>
+        <p>Rather than operating as a commercial lender or a private company holding public deposits for corporate profit, Thrifty ROSCA applies the proven <strong>Rotating Savings and Credit Association (ROSCA)</strong> principle — where 100 vetted members commit to a self-balancing, 100-month mutual cycle. Every pound contributed across a cohort is dedicated strictly to acquiring the 100 properties for the cohort's own members at <span class="about-em">0% interest</span>.</p>
+        <p>Every member participates on transparent, pre-agreed terms: verified affordability determines which salary band you qualify for, wider slot steps balance early access against later discounts, and each member takes <strong>sole, unshared legal ownership</strong> of their home when their slot month arrives.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-slate-950 text-slate-400 py-14 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-800">
-        <div class="md:col-span-2">
-          <div class="flex items-center gap-2.5 text-white">
-            <div class="w-9 h-9 rounded-xl bg-thrifty-emerald flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
-              </svg>
+      <aside class="principles-card" aria-label="Core principles of the association">
+        <span class="pc-kicker">Core Principles</span>
+        <h3>Core Principles of the Association</h3>
+        <ul class="pc-list">
+          <li>
+            <span class="pc-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Common Purpose</strong>
+              <span>Open exclusively to prospective homeowners committing to a defined 100-month cohort schedule.</span>
             </div>
-            <span class="font-display font-extrabold text-xl">Thrifty</span>
-          </div>
-          <p class="mt-4 text-sm text-slate-400 max-w-md leading-relaxed">
-            Operated by <strong>Thrifty Technologies Ltd</strong> (England &amp; Wales). Collateral security administered by <strong>the appointed security trustee, if and when formally established</strong> subject to final legal structuring and registration.
-          </p>
-        </div>
+          </li>
+          <li>
+            <span class="pc-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Zero Interest Mutualism</strong>
+              <span>Members fund each other's property acquisitions in turn — no bank interest is charged or paid.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pc-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Individual Title Only</strong>
+              <span>Cohorts pool purchasing power across time, never property deeds — each home is 100% solely owned.</span>
+            </div>
+          </li>
+          <li>
+            <span class="pc-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Rule-Based Governance</strong>
+              <span>Salary threshold bands and timestamped first-come, first-served selection remove arbitrary decisions.</span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
 
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Platform</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="#how-it-works" class="hover:text-white transition">How 100-Month Cohorts Work</a></li>
-            <li><a href="#tiers" class="hover:text-white transition">Property Category Tiers</a></li>
-            <li><a href="#calculator" class="hover:text-white transition">100-Slot Payment Explorer</a></li>
-            <li><a href="#security" class="hover:text-white transition">Legal Charge &amp; Escrow</a></li>
-          </ul>
-        </div>
+<!-- ============================= MODEL PRINCIPLES ============================= -->
+<section id="model" class="principles">
+  <div class="wrap">
+    <div class="principles-grid">
+      <div>
+        <span class="principle-num">01</span>
+        <h3>Sole ownership only</h3>
+        <p>Each member takes sole title to their own home. No co-buying, no shared slots, no shared ownership interest.</p>
+      </div>
+      <div>
+        <span class="principle-num">02</span>
+        <h3>8.33-year horizon</h3>
+        <p>100 monthly cycles at 0% interest, built around regional UK budgets from £150k to £250k.</p>
+      </div>
+      <div>
+        <span class="principle-num">03</span>
+        <h3>Fair allocation</h3>
+        <p>Salary bands matched to affordability first, then first-come-first-served within each verified band.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <div>
-          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Important Notice</h4>
-          <p class="text-xs text-slate-500 leading-relaxed">
-            Thrifty's proposed model and any financial or property services are subject to independent UK legal and regulatory review before launch. Any client-money or escrow arrangements must be confirmed with appropriately authorised providers before launch.
-          </p>
-        </div>
+<!-- ============================= TIERS ============================= -->
+<section id="tiers" class="tiers">
+  <div class="wrap">
+    <div class="tiers-head">
+      <div>
+        <span class="section-kicker">Cohort Tiers</span>
+        <h2 class="section-title">Choose a <em>£150k, £200k,</em> or <em>£250k</em> cohort</h2>
+        <p class="section-sub">Every tier has 100 members, runs for 100 months at 0% interest, and delivers sole ownership. Below each tier are the exact figures for Slot 1, Slot 50 and Slot 100.</p>
+      </div>
+    </div>
+    <div class="tier-grid" id="tierCards"><!-- populated by JS --></div>
+  </div>
+</section>
+
+<!-- ============================= EXPLORER ============================= -->
+<section id="explorer" class="explorer">
+  <div class="wrap">
+    <div class="explorer-head">
+      <span class="section-kicker">Interactive Cohort Explorer</span>
+      <h2 class="section-title">Inspect all <em>100 slots</em> &amp; check salary band fit</h2>
+      <p class="section-sub">Switch between the £150k, £200k and £250k tiers, filter by salary band or anchor slots, jump to any slot 1–100, and check which band fits your monthly budget and rent situation.</p>
+    </div>
+
+    <div class="explorer-shell">
+      <!-- Tier tabs -->
+      <div class="tier-tabs" role="tablist" aria-label="Cohort tier">
+        <button class="tier-tab active" role="tab" aria-selected="true" data-tier="150000">£150k Tier</button>
+        <button class="tier-tab" role="tab" aria-selected="false" data-tier="200000">£200k Tier</button>
+        <button class="tier-tab" role="tab" aria-selected="false" data-tier="250000">£250k Tier</button>
       </div>
 
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-        <p>© 2026 Thrifty Technologies Ltd. All rights reserved. London, United Kingdom.</p>
-        <div class="flex gap-6">
-          <a href="#security" class="hover:text-slate-300">Cohort Bylaws</a>
-          <a href="#security" class="hover:text-slate-300">AML &amp; KYC Policy</a>
-          <a href="#faq" class="hover:text-slate-300">Risk Disclosures</a>
+      <div class="explorer-body">
+        <!-- Summary strip -->
+        <div class="summary-strip" id="summaryStrip">
+          <div class="summary-item"><span>Selected Tier</span><strong id="sumTier">£150k Tier</strong><small id="sumTierSub">100 members · 100 months</small></div>
+          <div class="summary-item"><span>Total Pool</span><strong id="sumPool">£15,000,000</strong><small>0% interest</small></div>
+          <div class="summary-item"><span>Avg Per Home</span><strong id="sumAvg">£150,000</strong><small>sole ownership</small></div>
+          <div class="summary-item"><span>Slot Range</span><strong id="sumRange">£217.5k → £82.5k</strong><small>Slot 1 → Slot 100</small></div>
+        </div>
+
+        <div class="explorer-cols">
+          <!-- LEFT: Jumper + table -->
+          <div>
+            <!-- Slot jumper -->
+            <div class="panel">
+              <div class="slider-head">
+                <label for="slotSlider">Jump to slot: <span class="current" id="slotLabel">Slot 1 (Month 1 keys)</span></label>
+                <div class="anchor-btns" role="group" aria-label="Anchor slots">
+                  <button type="button" data-slot="1">Slot 1</button>
+                  <button type="button" data-slot="50">Slot 50</button>
+                  <button type="button" data-slot="100">Slot 100</button>
+                </div>
+              </div>
+              <input id="slotSlider" type="range" min="1" max="100" value="1" aria-label="Select slot number 1 to 100" />
+              <div class="slot-readout">
+                <div class="cell">
+                  <span>Salary Band</span>
+                  <span id="readoutBand" class="band-pill band-top">Top Band (1–30)</span>
+                </div>
+                <div class="cell">
+                  <span>Keys Delivered</span>
+                  <strong id="readoutKeys">Month 1</strong>
+                </div>
+                <div class="cell">
+                  <span>Upfront Deposit</span>
+                  <strong id="readoutDeposit">£30,000</strong>
+                </div>
+                <div class="cell">
+                  <span>Monthly (×100)</span>
+                  <strong id="readoutMonthly">£1,875/mo</strong>
+                </div>
+                <div class="cell" style="grid-column:1/-1">
+                  <span>100-Month Total</span>
+                  <strong id="readoutTotal" style="color:var(--green)">£217,500</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Table -->
+            <div class="panel">
+              <div class="table-head">
+                <div>
+                  <div class="table-title">Complete 100-slot schedule</div>
+                  <div class="table-count" id="tableCount">Showing all 100 slots · FCFS applies inside each band</div>
+                </div>
+                <div class="filter-row" role="group" aria-label="Filter slots">
+                  <button class="filter-btn active" data-filter="all">All 100</button>
+                  <button class="filter-btn" data-filter="anchors">1 · 50 · 100</button>
+                  <button class="filter-btn" data-filter="top">Top</button>
+                  <button class="filter-btn" data-filter="middle">Mid</button>
+                  <button class="filter-btn" data-filter="entry">Entry</button>
+                </div>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Slot</th>
+                      <th>Band</th>
+                      <th class="num">Deposit</th>
+                      <th class="num">Monthly</th>
+                      <th class="num">100-Mo Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="slotTableBody"><!-- populated --></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Fit checker -->
+          <div class="fit-panel">
+            <span class="section-kicker">Affordability Check</span>
+            <h3>Check your salary band fit</h3>
+            <p class="lead">Estimate which salary band matches your monthly take-home pay, current rent and target upfront deposit in the selected cohort tier.</p>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="netIncome">Monthly take-home pay (net)</label>
+                <span class="val" id="netIncomeVal">£3,200/mo</span>
+              </div>
+              <input id="netIncome" type="range" min="1800" max="7500" step="100" value="3200" />
+              <div class="field-scale"><span>£1,800</span><span>£4,650</span><span>£7,500</span></div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="rent">Current monthly rent</label>
+                <span class="val" id="rentVal">£1,100/mo</span>
+              </div>
+              <input id="rent" type="range" min="0" max="2800" step="50" value="1100" />
+              <div class="field-scale"><span>£0</span><span>£1,400</span><span>£2,800</span></div>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="depositReady">Available upfront deposit</label>
+                <span class="val" id="depositVal">£25,000</span>
+              </div>
+              <input id="depositReady" type="range" min="5000" max="75000" step="2500" value="25000" />
+              <div class="field-scale"><span>£5,000</span><span>£40,000</span><span>£75,000</span></div>
+            </div>
+
+            <div class="fit-result">
+              <div class="fit-result-head">
+                <span>Recommended Band</span>
+                <span id="fitPill" class="band-pill band-mid">Middle Band (31–70)</span>
+              </div>
+              <p class="fit-summary" id="fitSummary">Estimated safe pool capacity: ~£1,450/mo while renting.</p>
+              <p class="fit-detail" id="fitDetail">Within the £150k Tier, your budget aligns with mid-cohort slots where monthly payments and deposit stay balanced.</p>
+              <button class="btn btn-forest fit-apply" id="applyFilter">Show recommended slots in table</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <!-- Calculator is standalone: no slot booking, availability lookup or registration submission. -->
+<!-- ============================= ALLOCATION RULES ============================= -->
+<section id="rules" class="rules">
+  <div class="wrap">
+    <span class="section-kicker">Allocation &amp; Fairness Rules</span>
+    <h2 class="section-title">How slots are <em>chosen</em></h2>
+    <p class="section-sub">Slots are never handed out behind closed doors or pushed onto buyers who cannot sustain the monthly commitment. Four clear rules govern every 100-slot cohort.</p>
 
-  <script src="./assets/js/runtime-config.js"></script>
-  <script>
-    const tiers=[150000,200000,250000];let selectedPrice=200000,selectedSlot=50;
-    const money=v=>new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}).format(Math.round(v));
-    const figures=(price,slot)=>{const factor=1+(7/13)*(1-2*(slot-1)/99);const deposit=price*.13*factor;const monthly=price*.87/100*factor;return {factor,deposit,monthly,tvc:(factor-1)*100,total:deposit+monthly*100};};
-    function renderSchedule(){const body=document.getElementById('slot-schedule-body');if(!body)return;body.innerHTML='';for(let n=1;n<=100;n++){const f=figures(selectedPrice,n),tr=document.createElement('tr');if(n===selectedSlot)tr.className='bg-thrifty-mint/70 font-semibold';[String(n),(f.tvc>=0?'+':'')+f.tvc.toFixed(2)+'%',money(f.deposit),money(f.monthly),money(f.total)].forEach(v=>{const td=document.createElement('td');td.className='px-5 py-3 whitespace-nowrap';td.textContent=v;tr.appendChild(td);});body.appendChild(tr);}}
-    function updateCalculator(){const f=figures(selectedPrice,selectedSlot);document.getElementById('calc-tier-heading').textContent='Tier '+(tiers.indexOf(selectedPrice)+1)+' · '+money(selectedPrice);document.getElementById('slot-badge').textContent='Slot #'+selectedSlot;document.getElementById('calc-tvc-factor').textContent=f.factor.toFixed(4)+'×';document.getElementById('out-deposit').textContent=money(f.deposit);document.getElementById('out-monthly').textContent=money(f.monthly);document.getElementById('out-slot-position').textContent='Slot #'+selectedSlot+' · Month '+selectedSlot;document.getElementById('out-tvc-percent').textContent=(f.tvc>=0?'+':'')+f.tvc.toFixed(2)+'%';document.getElementById('out-total').textContent=money(f.total);document.getElementById('slot-persona-note').textContent='Illustrative calculation for Slot #'+selectedSlot+'. No availability check, reservation or registration is performed.';renderSchedule();}
-    function selectTierAndCalc(price){selectedPrice=price;document.querySelectorAll('.tier-btn').forEach(b=>{const active=Number(b.dataset.price)===price;b.className=active?'tier-btn py-3 px-2 rounded-xl text-sm font-bold border-2 border-thrifty-forest bg-thrifty-mint text-thrifty-forest':'tier-btn py-3 px-2 rounded-xl text-sm font-bold border-2 border-slate-200 text-slate-700';});updateCalculator();document.getElementById('calculator').scrollIntoView({behavior:'smooth'});}
-    document.querySelectorAll('.tier-btn').forEach(b=>b.addEventListener('click',()=>selectTierAndCalc(Number(b.dataset.price))));
-    document.getElementById('slot-slider').addEventListener('input',e=>{selectedSlot=Number(e.target.value);updateCalculator();});
-    document.querySelectorAll('.faq-toggle').forEach(b=>b.addEventListener('click',()=>{const c=b.nextElementSibling,open=!c.classList.contains('hidden');document.querySelectorAll('.faq-content').forEach(x=>x.classList.add('hidden'));document.querySelectorAll('.faq-icon').forEach(x=>x.textContent='+');if(!open){c.classList.remove('hidden');b.querySelector('.faq-icon').textContent='×';}}));
-    const menuButton=document.getElementById('mobile-menu-btn'),menu=document.getElementById('mobile-menu');if(menuButton&&menu)menuButton.addEventListener('click',()=>menu.classList.toggle('hidden'));updateCalculator();
-  </script>
+    <div class="rules-grid">
+      <div class="rules-list">
+        <div class="rule">
+          <span class="rule-num">01</span>
+          <div>
+            <h3>Salary threshold bands</h3>
+            <p>Members qualify for Top Band (early slots), Middle Band (mid slots), or Entry / Rent-Squeezed Band (late slots) based on verified income and rent affordability. Lower earners access lower monthly payments while renting and are not pushed into unsustainable early bills.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-num">02</span>
+          <div>
+            <h3>Wider steps between slots</h3>
+            <p>Thrifty uses wider steps across the 100-slot ladder so waiting longer brings a clear, meaningful cost drop in both upfront deposit and monthly payment while offsetting rent paid during the wait. In the £200k Tier, Slot 1 requires £40,000 + £2,500/mo (£290,000 total), whereas Slot 100 requires £10,000 + £1,000/mo (£110,000 total).</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-num">03</span>
+          <div>
+            <h3>First-come, first-served within your band</h3>
+            <p>Once approved for your salary band and your deposit is verified, an earlier registration timestamp gives you priority to choose an available slot inside that band. Slot selection reflects timing of registration, not platform favouritism.</p>
+          </div>
+        </div>
+        <div class="rule">
+          <span class="rule-num">04</span>
+          <div>
+            <h3>Sole ownership guarantee</h3>
+            <p>Every slot corresponds to 100% individual ownership of one property — no co-buying and no shared slots. When your slot month arrives, your home is acquired for your sole ownership while contributions continue through Month 100 at 0% interest.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="band-list">
+          <div class="band-row"><span class="band-dot top"></span><div><strong>Top Band · Slots 1–30</strong><small>Higher verified net income &amp; surplus for early keys.</small></div></div>
+          <div class="band-row"><span class="band-dot mid"></span><div><strong>Middle Band · Slots 31–70</strong><small>Moderate earners suited to mid-cohort delivery.</small></div></div>
+          <div class="band-row"><span class="band-dot entry"></span><div><strong>Entry / Rent-Squeezed · Slots 71–100</strong><small>Lower income or active rent; keeps monthly cost low.</small></div></div>
+        </div>
+        <p class="rules-note">Exact numerical income and rent-ratio cut-offs must be formally set in cohort rules before enrolment. Final eligibility requires income and deposit verification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FAQ ============================= -->
+<section id="faq" class="faq">
+  <div class="wrap">
+    <span class="section-kicker">Frequently Asked</span>
+    <h2 class="section-title">The model, <em>explained</em></h2>
+
+    <div class="faq-grid">
+      <div>
+        <p class="section-sub" style="margin-top:0">Key questions about cohort mechanics, slot selection, and the legal structure. Every answer is illustrative pending final legal and regulatory review.</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Does every member get their own property? <span class="plus">+</span></summary>
+          <p>Yes — the intended outcome of every slot is sole ownership of an individual property in the member's own name. No co-buying and no shared slots. Final operation is subject to legal, financial and operational arrangements.</p>
+        </details>
+        <details>
+          <summary>How are the deposit and monthly contribution calculated? <span class="plus">+</span></summary>
+          <p>Each tier is anchored to a cohort average (e.g. £150k, £200k, £250k). Slot 1 carries the highest upfront deposit and monthly contribution; Slot 100 carries the lowest. Intermediate slots step down in a straight line between those anchors, so waiting longer brings a clear, meaningful cost reduction in both figures.</p>
+        </details>
+        <details>
+          <summary>How are slots chosen? <span class="plus">+</span></summary>
+          <p>Affordability first, then registration order. Members submit evidence of net income, rent and commitments; an affordability assessment determines the eligible band; within that band, first-come-first-served priority is based on completed verification and deposit commitment — not account creation alone.</p>
+        </details>
+        <details>
+          <summary>Does the explorer show live slot availability? <span class="plus">+</span></summary>
+          <p>No. The 100-slot explorer is an illustrative calculator only. It does not check, reserve or allocate slot availability. Slot selection happens after verification and within your approved band under the cohort rules.</p>
+        </details>
+        <details>
+          <summary>Are the legal and payment arrangements already in place? <span class="plus">+</span></summary>
+          <p>No. The model is subject to independent UK legal and regulatory review before launch. Client-money, escrow and payment arrangements must be confirmed with appropriately authorised providers before any cohort accepts funds. Website illustrations do not replace the cohort agreement or independent legal advice.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="brand" aria-label="Thrifty home">
+        <span class="brand-mark">T</span>
+        <span class="brand-copy"><strong>THRIFTY</strong><small>UK COHORTS</small></span>
+      </a>
+      <p class="footer-tag">100 members · 100 months · 0% interest · 100% sole ownership. Illustrative cohort schedules for model planning and exploration.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <a href="#about">About ROSCA</a>
+      <a href="#model">The Model</a>
+      <a href="#tiers">Property Tiers</a>
+      <a href="#explorer">100-Slot Explorer</a>
+      <a href="#rules">Allocation Rules</a>
+    </div>
+    <div class="footer-col">
+      <h4>Important</h4>
+      <a href="#faq">FAQ</a>
+      <a href="#rules">Risk Disclosures</a>
+      <a href="#faq">Cohort Bylaws</a>
+      <a href="#faq">AML &amp; KYC Policy</a>
+    </div>
+    <p class="footer-legal">Operated by Thrifty Technologies Ltd (England &amp; Wales). Collateral security administered by the appointed security trustee, if and when formally established, subject to final legal structuring and registration. Thrifty's proposed model and any financial or property services are subject to independent UK legal and regulatory review before launch. Any client-money or escrow arrangements must be confirmed with appropriately authorised providers before launch.</p>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Thrifty Technologies Ltd. All rights reserved.</span>
+    <span>London, United Kingdom</span>
+  </div>
+</footer>
+
+<!-- ============================= SCRIPT ============================= -->
+<script>
+/* =============================================================
+   THRIFTY SLOT ENGINE
+   Anchors from the official tier spec (Slot 1, 50, 100 exact figures).
+   Interpolation is linear between anchors so the generated schedule
+   matches the provided 100-slot table for £150k to the pound.
+   ============================================================= */
+
+const TIERS = {
+  "150000": {
+    name: "£150k Tier",
+    sub: "Entry Regional · 100 members · 100 months",
+    target: 150000,
+    pool: 15000000,
+    slot1:   { deposit: 30000, monthly: 1875 },
+    slot50:  { deposit: 18864, monthly: 1318 },
+    slot100: { deposit: 7500,  monthly: 750  }
+  },
+  "200000": {
+    name: "£200k Tier",
+    sub: "Core Balanced · 100 members · 100 months",
+    target: 200000,
+    pool: 20000000,
+    slot1:   { deposit: 40000, monthly: 2500 },
+    slot50:  { deposit: 25152, monthly: 1758 },
+    slot100: { deposit: 10000, monthly: 1000 }
+  },
+  "250000": {
+    name: "£250k Tier",
+    sub: "Higher Regional · 100 members · 100 months",
+    target: 250000,
+    pool: 25000000,
+    slot1:   { deposit: 50000, monthly: 3350 },
+    slot50:  { deposit: 32677, monthly: 2187 },
+    slot100: { deposit: 15000, monthly: 1000 }
+  }
+};
+
+const BANDS = [
+  { key: "top",    label: "Top Band (1–30)",            short: "Top (1–30)",   min: 1,  max: 30,  pill: "band-top"   },
+  { key: "middle", label: "Middle Band (31–70)",         short: "Mid (31–70)",  min: 31, max: 70,  pill: "band-mid"   },
+  { key: "entry",  label: "Entry / Rent-Squeezed (71–100)", short: "Entry (71–100)", min: 71, max: 100, pill: "band-entry" }
+];
+
+const state = {
+  tier: "150000",
+  slot: 1,
+  filter: "all",
+  recommended: "middle"
+};
+
+/* ---------- helpers ---------- */
+const gbp = n => "£" + Math.round(n).toLocaleString("en-GB");
+const gbpShort = n => "£" + (n/1000).toFixed(1).replace(/\.0$/,"") + "k";
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+
+function bandFor(slot) {
+  return BANDS.find(b => slot >= b.min && slot <= b.max) || BANDS[0];
+}
+
+/* Linear interpolation between three anchors: slot1, slot50, slot100.
+   For slot n:
+     if n <= 50: t = (n-1)/49  between slot1 and slot50
+     else:       t = (n-50)/50 between slot50 and slot100
+*/
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function buildSlots(tierKey) {
+  const cfg = TIERS[tierKey];
+  const out = [];
+  for (let n = 1; n <= 100; n++) {
+    let dep, mo;
+    if (n === 1) {
+      dep = cfg.slot1.deposit; mo = cfg.slot1.monthly;
+    } else if (n === 50) {
+      dep = cfg.slot50.deposit; mo = cfg.slot50.monthly;
+    } else if (n === 100) {
+      dep = cfg.slot100.deposit; mo = cfg.slot100.monthly;
+    } else if (n < 50) {
+      const t = (n - 1) / 49;
+      dep = lerp(cfg.slot1.deposit, cfg.slot50.deposit, t);
+      mo  = lerp(cfg.slot1.monthly, cfg.slot50.monthly, t);
+    } else {
+      const t = (n - 50) / 50;
+      dep = lerp(cfg.slot50.deposit, cfg.slot100.deposit, t);
+      mo  = lerp(cfg.slot50.monthly, cfg.slot100.monthly, t);
+    }
+    const d = Math.round(dep);
+    const m = Math.round(mo);
+    out.push({
+      slot: n,
+      band: bandFor(n),
+      deposit: d,
+      monthly: m,
+      total: d + m * 100
+    });
+  }
+  return out;
+}
+
+/* ---------- render: tier cards ---------- */
+function renderTierCards() {
+  const host = document.getElementById("tierCards");
+  host.innerHTML = Object.entries(TIERS).map(([key, t]) => {
+    const a = (s) => t["slot" + s];
+    return `
+      <article class="tier-card">
+        <span class="tier-badge">Tier ${key === "150000" ? "1" : key === "200000" ? "2" : "3"} · ${t.sub.split(" · ")[0]}</span>
+        <h3 class="tier-name">${t.name.replace(" Tier","")} <span style="font-weight:500;color:var(--muted);font-size:16px">tier</span></h3>
+        <p class="tier-meta">100 members · 100 months · 0% interest</p>
+        <div class="tier-pool"><strong>${gbp(t.pool)}</strong><span>pool · avg ${gbp(t.target)}/home</span></div>
+        <div class="slot-anchors">
+          ${[1, 50, 100].map(s => {
+            const o = a(s);
+            return `<div class="anchor">
+              <span class="anchor-label">Slot ${s}</span>
+              <span class="anchor-dep">${gbp(o.deposit)}</span>
+              <span class="anchor-mo">${gbp(o.monthly)}/mo</span>
+              <span class="anchor-total">${gbp(o.deposit + o.monthly*100)} total</span>
+            </div>`;
+          }).join("")}
+        </div>
+        <button class="btn btn-forest tier-cta" data-goto-tier="${key}">Inspect all 100 slots <span class="btn-arrow">→</span></button>
+      </article>
+    `;
+  }).join("");
+
+  host.querySelectorAll("[data-goto-tier]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setTier(btn.getAttribute("data-goto-tier"));
+      document.getElementById("explorer").scrollIntoView({behavior:"smooth"});
+    });
+  });
+}
+
+/* ---------- render: summary ---------- */
+function renderSummary() {
+  const t = TIERS[state.tier];
+  const slots = buildSlots(state.tier);
+  document.getElementById("sumTier").textContent = t.name;
+  document.getElementById("sumTierSub").textContent = t.sub;
+  document.getElementById("sumPool").textContent = gbp(t.pool);
+  document.getElementById("sumAvg").textContent = gbp(t.target);
+  document.getElementById("sumRange").textContent =
+    `${gbpShort(slots[0].total)} → ${gbpShort(slots[99].total)}`;
+}
+
+/* ---------- render: active slot readout ---------- */
+function renderReadout() {
+  const slots = buildSlots(state.tier);
+  const s = slots[state.slot - 1];
+  document.getElementById("slotLabel").textContent = `Slot ${s.slot} (Month ${s.slot} keys)`;
+  document.getElementById("slotSlider").value = s.slot;
+  const bandEl = document.getElementById("readoutBand");
+  bandEl.textContent = s.band.label;
+  bandEl.className = "band-pill " + s.band.pill;
+  document.getElementById("readoutKeys").textContent = `Month ${s.slot}`;
+  document.getElementById("readoutDeposit").textContent = gbp(s.deposit);
+  document.getElementById("readoutMonthly").textContent = gbp(s.monthly) + "/mo";
+  document.getElementById("readoutTotal").textContent = gbp(s.total);
+}
+
+/* ---------- render: table ---------- */
+function renderTable() {
+  const slots = buildSlots(state.tier);
+  const tbody = document.getElementById("slotTableBody");
+  let rows = slots;
+  if (state.filter === "anchors") rows = slots.filter(s => [1,50,100].includes(s.slot));
+  else if (state.filter === "top")    rows = slots.filter(s => s.band.key === "top");
+  else if (state.filter === "middle") rows = slots.filter(s => s.band.key === "middle");
+  else if (state.filter === "entry")  rows = slots.filter(s => s.band.key === "entry");
+
+  const labels = {
+    all: "Showing all 100 slots",
+    anchors: "Showing anchor slots 1, 50 and 100",
+    top: "Showing Top Band (slots 1–30)",
+    middle: "Showing Middle Band (slots 31–70)",
+    entry: "Showing Entry / Rent-Squeezed Band (slots 71–100)"
+  };
+  document.getElementById("tableCount").textContent =
+    `${labels[state.filter]} · FCFS applies inside each band`;
+
+  tbody.innerHTML = rows.map(s => {
+    const isAnchor = [1,50,100].includes(s.slot);
+    const cls = [
+      s.slot === state.slot ? "selected" : "",
+      isAnchor ? "anchor" : ""
+    ].filter(Boolean).join(" ");
+    return `<tr class="${cls}" data-slot="${s.slot}">
+      <td><span class="slot-name">Slot ${s.slot}</span>${isAnchor ? '<span class="anchor-tag">Anchor</span>' : ''}</td>
+      <td><span class="band-pill ${s.band.pill}" style="font-size:9px;padding:2px 8px">${s.band.short}</span></td>
+      <td class="num">${gbp(s.deposit)}</td>
+      <td class="num">${gbp(s.monthly)}/mo</td>
+      <td class="num"><strong>${gbp(s.total)}</strong></td>
+    </tr>`;
+  }).join("");
+
+  tbody.querySelectorAll("tr").forEach(tr => {
+    tr.addEventListener("click", () => setSlot(parseInt(tr.getAttribute("data-slot"), 10)));
+  });
+}
+
+/* ---------- set state ---------- */
+function setSlot(n) {
+  state.slot = clamp(n, 1, 100);
+  renderReadout();
+  renderTable();
+}
+
+function setTier(key) {
+  state.tier = key;
+  document.querySelectorAll(".tier-tab").forEach(t => {
+    const active = t.getAttribute("data-tier") === key;
+    t.classList.toggle("active", active);
+    t.setAttribute("aria-selected", active ? "true" : "false");
+  });
+  renderSummary();
+  renderReadout();
+  renderTable();
+  updateFit();
+}
+
+function setFilter(key) {
+  state.filter = key;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.getAttribute("data-filter") === key);
+  });
+  renderTable();
+}
+
+/* ---------- fit checker ---------- */
+function updateFit() {
+  const netIncome = +document.getElementById("netIncome").value;
+  const rent = +document.getElementById("rent").value;
+  const depositReady = +document.getElementById("depositReady").value;
+
+  document.getElementById("netIncomeVal").textContent = gbp(netIncome) + "/mo";
+  document.getElementById("rentVal").textContent = gbp(rent) + "/mo";
+  document.getElementById("depositVal").textContent = gbp(depositReady);
+
+  const slots = buildSlots(state.tier);
+  const s1 = slots[0], s50 = slots[49], s100 = slots[99];
+
+  const waitingCapacity = Math.max(650, Math.round(netIncome * 0.55 - rent * 0.65));
+  const earlyCapacity = Math.round(netIncome * 0.62);
+
+  let bandKey, title, pillCls, detail;
+
+  if (earlyCapacity >= s1.monthly && depositReady >= s1.deposit) {
+    bandKey = "top"; title = "Top Band (1–30)"; pillCls = "band-top";
+    detail = `Your net pay and ${gbp(depositReady)} deposit can support early-slot commitments in the ${TIERS[state.tier].name} (Slot 1: ${gbp(s1.deposit)} deposit + ${gbp(s1.monthly)}/mo). Earlier registration inside Top Band gives priority under FCFS.`;
+  } else if (waitingCapacity >= s50.monthly * 0.92 && depositReady >= s50.deposit * 0.85) {
+    bandKey = "middle"; title = "Middle Band (31–70)"; pillCls = "band-mid";
+    detail = `In the ${TIERS[state.tier].name}, mid-cohort slots (around Slot 50: ${gbp(s50.deposit)} + ${gbp(s50.monthly)}/mo) align better with your monthly room while covering ${gbp(rent)}/mo rent. FCFS applies within Middle Band.`;
+  } else {
+    bandKey = "entry"; title = "Entry / Rent-Squeezed (71–100)"; pillCls = "band-entry";
+    detail = `With ${gbp(rent)}/mo current rent and ${gbp(netIncome)}/mo take-home, late slots in the ${TIERS[state.tier].name} (down to ${gbp(s100.deposit)} + ${gbp(s100.monthly)}/mo at Slot 100) keep monthly pressure manageable while waiting.`;
+  }
+
+  state.recommended = bandKey;
+  const pill = document.getElementById("fitPill");
+  pill.textContent = title;
+  pill.className = "band-pill " + pillCls;
+
+  document.getElementById("fitSummary").textContent =
+    `Estimated safe pool capacity: ~${gbp(waitingCapacity)}/mo while renting (up to ~${gbp(earlyCapacity)}/mo with early keys).`;
+  document.getElementById("fitDetail").textContent = detail;
+}
+
+/* ---------- wiring ---------- */
+document.querySelectorAll(".tier-tab").forEach(t => {
+  t.addEventListener("click", () => setTier(t.getAttribute("data-tier")));
+});
+document.querySelectorAll(".filter-btn").forEach(b => {
+  b.addEventListener("click", () => setFilter(b.getAttribute("data-filter")));
+});
+document.querySelectorAll(".anchor-btns [data-slot]").forEach(b => {
+  b.addEventListener("click", () => setSlot(parseInt(b.getAttribute("data-slot"), 10)));
+});
+document.getElementById("slotSlider").addEventListener("input", e => setSlot(+e.target.value));
+document.getElementById("netIncome").addEventListener("input", updateFit);
+document.getElementById("rent").addEventListener("input", updateFit);
+document.getElementById("depositReady").addEventListener("input", updateFit);
+document.getElementById("applyFilter").addEventListener("click", () => setFilter(state.recommended));
+
+/* ---------- init ---------- */
+renderTierCards();
+renderSummary();
+renderReadout();
+renderTable();
+updateFit();
+</script>
 </body>
 </html>
