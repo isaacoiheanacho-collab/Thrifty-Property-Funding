@@ -2,7 +2,7 @@
 
 ## Separate product
 
-Thrifty Property Funding is a standalone programme administered by Thrifty Technologies. It is not an extension of Thrifty ROSCA.
+Thrifty Property Funding is a standalone programme administered by Thrifty Rosca CLG. It is not an extension of Thrifty ROSCA.
 
 Do not reuse ROSCA:
 - databases, schemas or migrations;
