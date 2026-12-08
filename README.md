@@ -1,6 +1,6 @@
 # Thrifty ROSCA
 
-The Thrifty ROSCA platform, operated by Thrifty Technologies Ltd.
+The Thrifty ROSCA platform is operated by Thrifty Rosca CLG.
 
 ## Project boundary
 
