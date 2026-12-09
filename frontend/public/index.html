@@ -428,7 +428,8 @@ input[type="range"]::-moz-range-thumb{
 
 /* ============================= FAQ ============================= */
 .faq{padding:100px 0}
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;margin-top:40px}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin-top:24px}
+.faq-intro{max-width:760px;margin-top:18px}
 .faq-list details{border-top:1px solid var(--line);padding:20px 0}
 .faq-list details:last-child{border-bottom:1px solid var(--line)}
 .faq-list summary{
@@ -861,31 +862,27 @@ input[type="range"]::-moz-range-thumb{
     <span class="section-kicker">Frequently Asked</span>
     <h2 class="section-title">The model, <em>explained</em></h2>
 
-    <div class="faq-grid">
-      <div>
-        <p class="section-sub" style="margin-top:0">Answers to common questions about membership, deposits, slot allocation and how each cohort operates.</p>
+    <p class="section-sub faq-intro">Answers to common questions about membership, deposits, slot allocation and how each cohort operates.</p>
 
-        <div class="faq-list">
-          <details>
+    <div class="faq-grid">
+      <div class="faq-list">
+        <details>
             <summary>What happens if a member receives their property early and then stops paying or says they are no longer interested? <span class="plus">+</span></summary>
             <p>A member who has received a property remains contractually responsible for the outstanding contributions under their agreed schedule. Receiving the property does not cancel or reduce that obligation.</p>
             <p><strong>Property and additional asset security:</strong> The acquired property is the primary security. Before the property payout is authorised, its accepted recoverable security value must be assessed against the member's outstanding contractual contribution obligation. If the property's accepted value is insufficient, the member must provide additional eligible assets as security. Those assets may belong to the member or to a third party who agrees to provide them as collateral. The combined accepted recoverable value of the property and additional secured assets must cover the outstanding obligation.</p>
             <p><strong>Continuing security coverage:</strong> Security coverage is reassessed as the member pays contributions and whenever a material change may affect the obligation or secured assets. Additional security may be reduced or released only when the remaining accepted security continues to cover the outstanding obligation and the company has approved the release.</p>
             <p><strong>Settlement and enforcement:</strong> A member wishing to settle early must pay the amount properly due under the membership and security documents. If the member defaults, the security holder or authorised trustee may take enforcement action only where the security has been validly created, any required registration completed, and the enforcement conditions and legal procedures satisfied. Sale proceeds may be insufficient to cover the full outstanding amount. The member remains personally liable for any contractual deficiency, but further recovery is not guaranteed.</p>
           </details>
-          <details>
+        <details>
             <summary>Without an extra contingency buffer, will an early member's default delay my later slot? <span class="plus">+</span></summary>
             <p>A member's default can affect the timing and amount of funds available for later property purchases. The effect depends on when the default occurs, the cohort's actual cleared cash position, the contributions already applied to completed purchases, and the timing and amount of any recoveries.</p>
             <p>Property and additional asset security are intended to reduce the cohort's exposure, but secured assets are not the same as immediately available cash. Enforcement can take time, incur costs and produce less than the outstanding obligation. The existence of security therefore does not guarantee that a default will be recovered in full or that later property purchases will proceed on their original timetable.</p>
             <p>Thrifty must assess cohort cash flow and the effect of defaults separately from the value of members' security. Members should not treat a projected number of on-time purchases or full recovery of defaulted amounts as guaranteed.</p>
           </details>
-          <details>
+        <details>
             <summary>Can a member who has already received their house sell it or move before Month 100? <span class="plus">+</span></summary>
             <p>A member must comply with the restrictions in the validly created and registered security documents. While those restrictions remain effective, the member cannot sell, remortgage, transfer or otherwise deal with the property without any required consent. An early settlement must discharge the amounts properly due and satisfy the applicable security-release requirements. Any enforcement or sale following default must follow the executed security documents and applicable law; it is not an automatic transfer or auction by Thrifty.</p>
           </details>
-        </div>
-      </div>
-      <div class="faq-list">
         <details open>
           <summary>Is Thrifty ROSCA a bank, mortgage lender, or limited company holding my money? <span class="plus">+</span></summary>
           <p>No. Thrifty ROSCA is structured as a mutual association of common interest for intended homeowners. It charges 0% interest, and member deposits are never held in a Thrifty corporate bank account—all pooled funds sit in a ring-fenced, FCA-regulated third-party escrow/safeguarding account and are released strictly to SRA-regulated conveyancing solicitors for member home purchases.</p>
@@ -906,6 +903,8 @@ input[type="range"]::-moz-range-thumb{
           <summary>Where does my deposit stay while we are waiting for all 100 members to join? <span class="plus">+</span></summary>
           <p>Your full deposit stays in your own bank account (earning your own bank interest) until all 100 members are verified. During recruitment, you confirm your deposit via Open Banking proof-of-funds and place a £1,000–£1,500 reservation fee into the designated third-party escrow arrangement to secure your FCFS slot priority. The fee is refundable if the cohort does not fill within 90 calendar days; during the 14-day launch funding window, withdrawal or failure to fund results in forfeiture except where verified involuntary job loss applies.</p>
         </details>
+      </div>
+      <div class="faq-list">
         <details>
           <summary>What happens if it takes too long to reach 100 members? <span class="plus">+</span></summary>
           <p>Every cohort has a strict 90-day fill deadline. If all 100 members are not verified within 90 days, you can request a full, penalty-free refund of your £1,000–£1,500 reservation fee or transfer your priority timestamp into the next cohort.</p>
